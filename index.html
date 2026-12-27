@@ -155,6 +155,20 @@
   .field.nm-hj-manual input::placeholder { color: var(--muted); opacity: .85; }
   .hidden { display: none; }
   .err { color: #B91C1C; font-size: 13px; margin-top: 8px; display: none; font-weight: 600; }
+
+  /* ── 하단 맞춤 상세 PDF 가격 카드 ── */
+  .cta-card { position: relative; background: linear-gradient(165deg, #2C221B 0%, #1E1B18 52%, #2A1C12 100%); color: #FAF6EE; border: 1px solid #C9A24B; border-radius: 16px; padding: 22px 18px 20px; margin: 4px 0 14px; text-align: center; box-shadow: 0 12px 26px -16px rgba(30,27,24,.6); overflow: hidden; word-break: keep-all; }
+  .cta-card::before { content: ""; position: absolute; left: 16px; right: 16px; top: 7px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,75,.7), transparent); pointer-events: none; }
+  .cta-card .cta-badge { display: inline-block; background: rgba(201,162,75,.16); border: 1px solid rgba(201,162,75,.62); color: #E9C877; font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 3px 11px; border-radius: 999px; margin-bottom: 11px; }
+  .cta-card h2 { margin: 0 0 6px; font-family: Georgia, "Noto Serif KR", serif; font-size: 20px; font-weight: 700; line-height: 1.38; letter-spacing: -.01em; color: #FAF6EE; }
+  .cta-card .cta-price { font-family: Georgia, "Noto Serif KR", serif; font-size: 29px; font-weight: 800; color: #E9C877; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 12px; }
+  .cta-card .cta-divider { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: rgba(201,162,75,.75); font-size: 10px; }
+  .cta-card .cta-divider::before, .cta-card .cta-divider::after { content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,75,.42)); }
+  .cta-card .cta-divider::after { background: linear-gradient(90deg, rgba(201,162,75,.42), transparent); }
+  .cta-card p { margin: 0 auto 16px; max-width: 312px; font-size: 13px; color: #E8DDCB; line-height: 1.68; }
+  .cta-btn { display: block; width: 100%; background: #FEE500; color: #191919; text-decoration: none; font-weight: 800; font-size: clamp(12.5px, 3.7vw, 15px); letter-spacing: -.02em; line-height: 1.2; padding: 14px 8px; border-radius: 12px; white-space: nowrap; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.22); }
+  .cta-btn:active { transform: translateY(1px); box-shadow: none; }
+  .cta-card .cta-foot { margin: 10px 0 0; font-size: 11px; color: rgba(250,246,238,.58); letter-spacing: .01em; }
 </style>
 </head>
 <body>
@@ -235,6 +249,15 @@
     <div class="card">
       <div class="card-title">2027년 나만의 개운 팁</div>
       <ul class="trait-list" id="luckTips"></ul>
+    </div>
+    <div class="cta-card" id="cta-saju">
+      <span class="cta-badge">맞춤 상세 PDF 리포트</span>
+      <h2>2027 신년운세 맞춤 상세 PDF</h2>
+      <div class="cta-price">4,900원</div>
+      <div class="cta-divider">✦</div>
+      <p>무료 풀이를 넘어 나만의 평생 사주 구조·재물/직장/애정 흐름·월별 행동 지침까지 보관용 A4 PDF로 정리해 드려요.</p>
+      <a class="cta-btn" href="https://open.kakao.com/o/sZPRqR1i" target="_blank" rel="noopener">💬 카카오톡으로 신청하기 (4,900원)</a>
+      <div class="cta-foot">보관용 A4 PDF · 카카오톡으로 신청</div>
     </div>
   </div>
 
@@ -329,6 +352,15 @@
         <div class="card-title">소통 처방</div>
         <ul class="trait-list" id="ghPrescriptionList" style="margin-top:0;"></ul>
       </div>
+      <div class="cta-card" id="cta-gunghap">
+        <span class="cta-badge">맞춤 상세 PDF 리포트</span>
+        <h2>정밀 궁합 풀이 맞춤 PDF</h2>
+        <div class="cta-price">7,900원</div>
+        <div class="cta-divider">✦</div>
+        <p>두 사람의 오행 조화·숨은 갈등 포인트·관계가 좋아지는 시기·소통 처방까지 보관용 A4 PDF로 담아 드려요.</p>
+        <a class="cta-btn" href="https://open.kakao.com/o/sZPRqR1i" target="_blank" rel="noopener">💬 카카오톡으로 신청하기 (7,900원)</a>
+        <div class="cta-foot">보관용 A4 PDF · 카카오톡으로 신청</div>
+      </div>
     </div>
 
     <p class="note">두 사람의 사주 원국 · 일간/일지 합충 · 오행 상보성 기준 정통 사주 궁합 분석입니다</p>
@@ -388,6 +420,15 @@
         <div id="nmRecDir" style="margin-top:12px;"></div>
         <div id="nmRecCombos" style="margin-top:14px;"></div>
         <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">원획수는 강희자전 부수 원획, 자원오행은 부수 기준 통설 분류예요. 유파에 따라 다를 수 있어요.</div>
+      </div>
+      <div class="cta-card" id="cta-naming">
+        <span class="cta-badge">맞춤 상세 PDF 리포트</span>
+        <h2>맞춤 작명·개명 상세 PDF</h2>
+        <div class="cta-price">9,900원</div>
+        <div class="cta-divider">✦</div>
+        <p>사주 부족 오행·자원오행·수리 4격 정밀 검증과 최종 추천 이름·한자 의미까지 보관용 A4 PDF로 정리해 드려요.</p>
+        <a class="cta-btn" href="https://open.kakao.com/o/sZPRqR1i" target="_blank" rel="noopener">💬 카카오톡으로 신청하기 (9,900원)</a>
+        <div class="cta-foot">보관용 A4 PDF · 카카오톡으로 신청</div>
       </div>
     </div>
 
