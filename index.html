@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>김단희 사주연구소 — 2027 신년운세 무료 풀이</title>
+<title>김단희 사주연구소 — 2027 신년운세 · 궁합 · 작명 무료 풀이</title>
 <style>
   :root {
     --bg: #FAF6EE; --paper: #FFFDF8; --ink: #1E1B18; --muted: #78716C;
@@ -64,26 +64,119 @@
   .guin-box strong { color: var(--accent); }
   .note { font-size: 11px; color: var(--muted); margin-top: 12px; text-align: center; }
 
+  /* ── 3탭 내비게이션 ── */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; background: #EFE7D6; padding: 4px; border-radius: 12px; }
+  .tab-btn { border: none; background: transparent; color: var(--muted); font-size: clamp(11px, 3.35vw, 13px); font-weight: 700; letter-spacing: -0.03em; padding: 0 2px; border-radius: 9px; cursor: pointer; font-family: inherit; transition: all .15s; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; height: 44px; min-height: 44px; white-space: nowrap; word-break: keep-all; -webkit-appearance: none; appearance: none; }
+  .tab-btn.active { background: var(--ink); color: #fff; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
   .summary-box b { color: var(--accent); }
 
 
+  /* ── 상세 풀이 (4격 · 추천 한자) ── */
+  .suri-list { display: flex; flex-direction: column; gap: 8px; }
+  .suri-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6; word-break: keep-all; }
+  .suri-item .suri-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-weight: 700; margin-bottom: 3px; }
+  .suri-item .suri-num { color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .suri-item .suri-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .suri-good { color: var(--wood); }
+  .suri-bad { color: var(--fire); }
+  .suri-mix { color: var(--earth); }
+  .rec-group + .rec-group { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .rec-title { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+  .rec-chars { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rec-char { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+  .rec-char b { color: var(--earth); font-size: 14px; }
+  .rec-dir { background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; margin-top: 8px; word-break: keep-all; }
+  .rec-combo { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.6; word-break: keep-all; }
+  .rec-combo + .rec-combo { margin-top: 7px; }
+  .rec-combo .rc-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .rec-combo .rc-name span { color: var(--earth); }
+  .rec-combo .rc-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .rec-combo .rc-suri { font-size: 12.5px; margin-top: 3px; }
+  .rec-combo .rc-suri b { color: var(--accent); }
 
+  /* ── 궁합 ── */
+  .person-label { font-size: 13px; font-weight: 800; color: var(--accent); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px dashed var(--line); }
+  .person-label:first-of-type { margin-top: 0; }
+  .pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+  .p-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; background: var(--bg); min-width: 0; }
+  .p-box .who { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .p-box .ilju { font-size: 19px; font-weight: 800; margin-top: 4px; }
+  .p-box .el { font-size: 12px; margin-top: 4px; font-weight: 600; color: var(--muted); }
+  .score-hero { text-align: center; padding: 6px 0 12px; }
+  .score-num { font-family: Georgia, "Noto Serif KR", serif; font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .score-tag { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; word-break: keep-all; }
+  .person-block + .person-block { margin-top: 16px; }
+  .person-block-title { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--accent); margin: 0 0 8px; }
+  .person-block-title .meta { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .el-person { font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+  .bars-block + .bars-block { margin-top: 14px; }
+
+  /* ── 작명 ── */
+  .name-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 8px 0 14px; }
+  .char-box { flex: 1; min-width: 78px; max-width: 130px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; text-align: center; background: var(--bg); }
+  .char-box .ch { font-size: 28px; font-weight: 800; line-height: 1.15; }
+  .char-box .cho { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .char-box .el-pill { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .char-box .hj-ch { font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--accent); margin-top: 2px; }
+  .char-box .hj-meta { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; white-space: nowrap; }
+  .hanja-box { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; margin-top: 12px; line-height: 1.65; word-break: keep-all; }
+  .hanja-box .hj-line + .hj-line { margin-top: 5px; }
+  .hanja-box .hj-label { font-weight: 700; color: var(--accent); }
+  .hanja-box .hj-sub { font-size: 12px; color: var(--muted); }
+  .hanja-box b { color: var(--accent); }
+  .hanja-box .hj-notice { color: var(--ink); }
+  .hanja-box .hj-foot { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+  /* ── 작명 한자 선택기 (글자별 가로 스크롤 · 이름 입력칸 바로 밀착) ── */
+  .hj-picker { grid-column: 1 / -1; width: 100%; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 5px; overflow: hidden; margin-top: -4px; }
+  .hj-picker.hidden { display: none; }
+  .hj-pick-row { display: flex; flex-direction: row; align-items: center; gap: 6px; width: 100%; min-width: 0; max-width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 6px 0 6px 8px; overflow: hidden; }
+  .hj-pick-head { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 32px; padding-right: 4px; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .hj-pick-syl { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1; }
+  .hj-pick-meta { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 13px; }
+  .hj-pick-role { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.1; white-space: nowrap; }
+  .hj-pick-cur { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--earth); line-height: 1.1; }
+  .hj-pick-scroll { flex: 1 1 auto; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px; width: auto; min-width: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 2px 10px 2px 0; scrollbar-width: thin; }
+  .hj-pick-scroll::-webkit-scrollbar { height: 4px; }
+  .hj-pick-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  .hj-chip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: inherit; cursor: pointer; white-space: nowrap; line-height: 1.15; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+  .hj-chip-ch { font-size: 19px; font-weight: 800; color: var(--earth); letter-spacing: 0; line-height: 1.1; }
+  .hj-chip-hun { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+  .hj-chip.active { border-color: var(--earth); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--earth); }
+  .hj-chip.active .hj-chip-hun { color: var(--accent); font-weight: 700; }
+  .hj-chip-none { font-size: 12px; font-weight: 700; color: var(--muted); padding: 5px 12px; }
+  .hj-chip-none.active { color: var(--accent); }
+  .hj-pick-empty { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--muted); padding: 2px 10px 2px 0; line-height: 1.5; word-break: keep-all; }
+  .hj-pick-empty b { color: var(--earth); }
+  .field.nm-hj-manual { margin-top: -2px; }
+  .field.nm-hj-manual input { height: 40px; font-size: 13px; background: var(--paper); }
+  .field.nm-hj-manual input::placeholder { color: var(--muted); opacity: .85; }
+  .hidden { display: none; }
+  .err { color: #B91C1C; font-size: 13px; margin-top: 8px; display: none; font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>김단희 사주연구소</h1>
-    <span class="sub">2027 정미년 신년운세 무료 풀이</span>
+    <span class="sub">2027 신년운세 · 궁합 · 작명</span>
   </header>
 
-  <!-- 2027 신년운세 -->
-  <div id="pane-saju">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="saju">2027 신년운세</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gunghap">궁합</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="naming">작명</button>
+  </div>
+
+  <!-- TAB 1: 2027 신년운세 -->
+  <div id="pane-saju" class="tab-pane active">
   <div class="card">
     <div class="card-title">내 사주 정보 입력</div>
     <div class="form-grid">
       <div class="field"><label>이름 (닉네임)</label><input type="text" id="inName" value="" placeholder="예: 홍길동"></div>
-      <div class="field"><label>성별</label><select id="inGender"><option value="">선택</option><option value="F">여성</option><option value="M">남성</option></select></div>
+      <div class="field"><label>성별</label><select id="inGender"><option value="F" selected>여성</option><option value="M">남성</option></select></div>
       <div class="field full"><label>생년월일</label><input type="date" id="inDate" value="" min="1920-01-01" max="2035-12-31"></div>
       <div class="field"><label>양력 / 음력</label><select id="inCal"><option value="solar">양력</option><option value="lunar">음력 (평달)</option><option value="leap">음력 (윤달)</option></select></div>
       <div class="field"><label>태어난 시간</label>
@@ -146,6 +239,159 @@
   </div>
 
   <p class="note">양력·음력(윤달 포함) 절기 기준 정통 만세력 계산입니다</p>
+  </div>
+
+  <!-- TAB 2: 궁합 -->
+  <div id="pane-gunghap" class="tab-pane">
+    <div class="card">
+      <div class="card-title">두 사람 정보 입력</div>
+      <div class="person-label">나 (첫 번째 사람)</div>
+      <div class="form-grid">
+        <div class="field"><label for="ghG1">성별</label><select id="ghG1"><option value="female">여성</option><option value="male">남성</option></select></div>
+        <div class="field"><label for="ghC1">양력 / 음력</label><select id="ghC1"><option value="solar">양력</option><option value="lunar">음력 (평달)</option><option value="lunar_leap">음력 (윤달)</option></select></div>
+        <div class="field full"><label for="ghD1">생년월일</label><input type="date" id="ghD1" value="" min="1920-01-01" max="2035-12-31"></div>
+        <div class="field full"><label for="ghT1">태어난 시간</label>
+          <select id="ghT1">
+            <option value="-1">시간 모름</option>
+            <option value="0">자시 (23:30~01:29)</option><option value="2">축시 (01:30~03:29)</option>
+            <option value="4">인시 (03:30~05:29)</option><option value="6">묘시 (05:30~07:29)</option>
+            <option value="8">진시 (07:30~09:29)</option><option value="10">사시 (09:30~11:29)</option>
+            <option value="12">오시 (11:30~13:29)</option><option value="14">미시 (13:30~15:29)</option>
+            <option value="16">신시 (15:30~17:29)</option><option value="18">유시 (17:30~19:29)</option>
+            <option value="20">술시 (19:30~21:29)</option><option value="22">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="person-label">상대방 (두 번째 사람)</div>
+      <div class="form-grid">
+        <div class="field"><label for="ghG2">성별</label><select id="ghG2"><option value="male">남성</option><option value="female">여성</option></select></div>
+        <div class="field"><label for="ghC2">양력 / 음력</label><select id="ghC2"><option value="solar">양력</option><option value="lunar">음력 (평달)</option><option value="lunar_leap">음력 (윤달)</option></select></div>
+        <div class="field full"><label for="ghD2">생년월일</label><input type="date" id="ghD2" value="" min="1920-01-01" max="2035-12-31"></div>
+        <div class="field full"><label for="ghT2">태어난 시간</label>
+          <select id="ghT2">
+            <option value="-1">시간 모름</option>
+            <option value="0">자시 (23:30~01:29)</option><option value="2">축시 (01:30~03:29)</option>
+            <option value="4">인시 (03:30~05:29)</option><option value="6">묘시 (05:30~07:29)</option>
+            <option value="8">진시 (07:30~09:29)</option><option value="10">사시 (09:30~11:29)</option>
+            <option value="12">오시 (11:30~13:29)</option><option value="14">미시 (13:30~15:29)</option>
+            <option value="16">신시 (15:30~17:29)</option><option value="18">유시 (17:30~19:29)</option>
+            <option value="20">술시 (19:30~21:29)</option><option value="22">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+      <div id="ghErrMsg" class="err" role="alert"></div>
+      <button id="ghCalcBtn" class="btn" type="button">무료 궁합 풀이 보기</button>
+    </div>
+
+    <div id="ghResultArea" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>두 사람 궁합 풀이</span><span class="fortune-badge" id="ghScoreBadge">무료 궁합 풀이</span></div>
+        <div class="score-hero">
+          <div id="ghScoreNum" class="score-num">--점</div>
+          <div id="ghScoreTag" class="score-tag"></div>
+        </div>
+        <div id="ghPairGrid" class="pair-grid"></div>
+        <div id="ghScoreSummary" class="summary-box"></div>
+        <div class="tag-row" id="ghKeywords"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>두 사람 사주 원국 비교</span><span style="font-size:12px;color:var(--muted);">연 · 월 · 일 · 시</span></div>
+        <div id="ghPillarBlock1" class="person-block"></div>
+        <div id="ghPillarBlock2" class="person-block"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>오행 상보성</span><span class="fortune-badge" id="ghCompBadge"></span></div>
+        <div class="bars-block"><div class="el-person" id="ghElPerson1"></div><div class="el-bars" id="ghElBars1"></div></div>
+        <div class="bars-block"><div class="el-person" id="ghElPerson2"></div><div class="el-bars" id="ghElBars2"></div></div>
+        <div id="ghCompSummary" class="summary-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>일간 · 일지 핵심</span><span class="fortune-badge" id="ghCoreBadge"></span></div>
+        <ul class="trait-list" id="ghCoreList" style="margin-top:0;"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>갈등 포인트</span><span class="fortune-badge" id="ghConflictBadge"></span></div>
+        <ul class="trait-list" id="ghConflictList" style="margin-top:0;"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>시기별 궁합 · 2027년 애정 흐름</span><span class="fortune-badge" id="ghTimingBadge"></span></div>
+        <div class="summary-box" id="ghTimingSummary" style="margin-top:0;"></div>
+        <div id="ghTimingList" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">소통 처방</div>
+        <ul class="trait-list" id="ghPrescriptionList" style="margin-top:0;"></ul>
+      </div>
+    </div>
+
+    <p class="note">두 사람의 사주 원국 · 일간/일지 합충 · 오행 상보성 기준 정통 사주 궁합 분석입니다</p>
+  </div>
+
+  <!-- TAB 3: 작명 -->
+  <div id="pane-naming" class="tab-pane">
+    <div class="card">
+      <div class="card-title">이름 · 생년월일 입력</div>
+      <div class="form-grid">
+        <div class="field full"><label for="nmUserName">현재 이름 또는 성씨 (한글)</label><input id="nmUserName" type="text" value="" placeholder="예: 김서윤 (성씨만 입력해도 OK)" maxlength="10" autocomplete="off"></div>
+        <div id="nmHanjaPicker" class="hj-picker hidden" aria-label="글자별 한자 선택"></div>
+        <div class="field full nm-hj-manual"><input id="nmHanja" type="text" value="" placeholder="한자 직접 입력·붙여넣기 (모르면 비워두세요)" aria-label="한자 직접 입력·붙여넣기 (선택)" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="nmGender">성별</label><select id="nmGender"><option value="female" selected>여성</option><option value="male">남성</option></select></div>
+        <div class="field"><label for="nmCalType">양력 / 음력</label><select id="nmCalType"><option value="solar">양력</option><option value="lunar">음력 (평달)</option><option value="lunar_leap">음력 (윤달)</option></select></div>
+        <div class="field full"><label for="nmBirthDate">생년월일</label><input id="nmBirthDate" type="date" value="" min="1920-01-01" max="2035-12-31"></div>
+        <div class="field full"><label for="nmBirthTime">태어난 시간 (선택)</label>
+          <select id="nmBirthTime">
+            <option value="-1">시간 모름 (6글자 기준 분석)</option>
+            <option value="0">자시 (23:30~01:29)</option><option value="2">축시 (01:30~03:29)</option>
+            <option value="4">인시 (03:30~05:29)</option><option value="6">묘시 (05:30~07:29)</option>
+            <option value="8">진시 (07:30~09:29)</option><option value="10">사시 (09:30~11:29)</option>
+            <option value="12">오시 (11:30~13:29)</option><option value="14">미시 (13:30~15:29)</option>
+            <option value="16">신시 (15:30~17:29)</option><option value="18">유시 (17:30~19:29)</option>
+            <option value="20">술시 (19:30~21:29)</option><option value="22">해시 (21:30~23:29)</option>
+          </select>
+        </div>
+      </div>
+      <div id="nmErrMsg" class="err" role="alert"></div>
+      <button id="nmCalcBtn" class="btn" type="button">무료 이름풀이 보기</button>
+    </div>
+
+    <div id="nmResultArea" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>사주 부족 오행</span><span class="fortune-badge" id="nmLackBadge"></span></div>
+        <div class="el-bars" id="nmBars"></div>
+        <div id="nmSajuSummary" class="summary-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>한글 발음오행</span><span class="fortune-badge" id="nmFlowBadge"></span></div>
+        <div id="nmChars" class="name-row"></div>
+        <div id="nmFlowSummary" class="summary-box"></div>
+        <div id="nmHanjaBox" class="hanja-box hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>한자 원·형·이·정 4격 정밀 풀이</span><span class="fortune-badge" id="nmSuriBadge">81수리</span></div>
+        <div id="nmSuriNotice" class="summary-box" style="margin-top:0;"></div>
+        <div class="summary-box" id="nmSuriSummary" style="display:none;"></div>
+        <div class="suri-list" id="nmSuriList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>부족 오행 보완 한자 방향 · 추천 이름 조합</span><span class="fortune-badge" id="nmRecBadge"></span></div>
+        <div class="summary-box" id="nmRecSummary" style="margin-top:0;"></div>
+        <div id="nmRecDir" style="margin-top:12px;"></div>
+        <div id="nmRecCombos" style="margin-top:14px;"></div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:10px;">원획수는 강희자전 부수 원획, 자원오행은 부수 기준 통설 분류예요. 유파에 따라 다를 수 있어요.</div>
+      </div>
+    </div>
+
+    <p class="note">사주 부족 오행과 한글 발음오행, 한자 원획·81수리 기준 성명학 풀이입니다</p>
   </div>
 </div>
 
@@ -561,6 +807,966 @@ function render() {
   document.getElementById("luckTips").innerHTML = lackingIdx.map(i => `<li><b>${EL_NAME[i]} 보완 · 행운의 색 ${LUCK_TIPS[i].color}</b><br>습관 — ${LUCK_TIPS[i].habit}<br>피할 것 — ${LUCK_TIPS[i].avoid}</li>`).join("");
 }
 document.getElementById("btnCalc").onclick = render;
+
+/* ── 탭 전환 ── */
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    var pane = document.getElementById('pane-' + btn.dataset.tab);
+    if (pane) pane.classList.add('active');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  });
+});
+
+/* ── 궁합 모듈 (전체 무료 풀이) ── */
+(function () {
+  var SHORT = ['목', '화', '토', '금', '수'];
+  var P = {
+    1: { who: '나' },
+    2: { who: '상대방' }
+  };
+  var HEAVEN_COMBOS = {
+    '0-5': { name: '갑기합(甲己合)' },
+    '1-6': { name: '을경합(乙庚合)' },
+    '2-7': { name: '병신합(丙辛合)' },
+    '3-8': { name: '정임합(丁壬合)' },
+    '4-9': { name: '무계합(戊癸合)' }
+  };
+  var YUKHAP_PAIRS = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];
+  var SAMHAP_GROUPS = [
+    { branches: [8, 0, 4], name: '신자진(申子辰) 水局' },
+    { branches: [11, 3, 7], name: '해묘미(亥卯未) 木局' },
+    { branches: [2, 6, 10], name: '인오술(寅午戌) 火局' },
+    { branches: [5, 9, 1], name: '사유축(巳酉丑) 金局' }
+  ];
+  var HYUNG_GROUPS = [[2, 5, 8], [1, 10, 7], [0, 3]];
+  var HAE_PAIRS = [[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]];
+
+  function $(id) { return document.getElementById(id); }
+  function hasPair(list, a, b) { return list.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
+  function arrStr(arr) { return arr.map(function (i) { return EL_NAME[i]; }).join(', '); }
+
+  function ghResolve(dId, cId, gId, tId) {
+    var bd = $(dId).value;
+    if (!bd) return { err: '생년월일을 선택해 주세요.' };
+    var parts = bd.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return { err: '생년월일을 확인해 주세요.' };
+    var yy = parts[0], mm = parts[1], dd = parts[2];
+    var ct = $(cId).value;
+    if (ct !== 'solar') {
+      var res = lunarToSolar(yy, mm, dd, ct === 'lunar_leap');
+      if (!res) return { err: ct === 'lunar_leap' ? '해당 연도/월에는 윤달이 없거나 일수가 맞지 않아요.' : '음력 날짜를 확인해 주세요.' };
+      yy = res[0]; mm = res[1]; dd = res[2];
+    }
+    var hrRaw = parseInt($(tId).value, 10);
+    var hr = isNaN(hrRaw) ? -1 : hrRaw;
+    var saju = calcSaju(yy, mm, dd, hr);
+    var counts = [0, 0, 0, 0, 0];
+    [saju.yStem, saju.mStem, saju.dStem, saju.hStem].forEach(function (st) { if (st !== null) counts[STEM_EL[st]]++; });
+    [saju.yBranch, saju.mBranch, saju.dBranch, saju.hBranch].forEach(function (br) { if (br !== null) counts[BRANCH_EL[br]]++; });
+    return { saju: saju, counts: counts, gender: $(gId).value || '' };
+  }
+
+  function ghPillarHTML(s) {
+    var cols = [
+      { label: '시주(말년)', stem: s.hStem, branch: s.hBranch, isMe: false },
+      { label: '일주(배우자)', stem: s.dStem, branch: s.dBranch, isMe: true },
+      { label: '월주(청년)', stem: s.mStem, branch: s.mBranch, isMe: false },
+      { label: '연주(초년)', stem: s.yStem, branch: s.yBranch, isMe: false }
+    ];
+    return cols.map(function (c) {
+      if (c.stem === null) return '<div class="pillar"><div class="pillar-label">' + c.label + '</div><div class="sipsung">미입력</div><div class="glyph" style="opacity:.4;border:1px dashed var(--line)"><div class="hanja">?</div><div class="kor">시간 모름</div></div><div class="glyph" style="opacity:.4;border:1px dashed var(--line)"><div class="hanja">?</div><div class="kor">선택 가능</div></div><div class="sipsung">-</div></div>';
+      var topSip = c.isMe ? '일간' : getSipsung(s.dStem, STEM_EL[c.stem], STEM_YY[c.stem]);
+      var botSip = getSipsung(s.dStem, BRANCH_EL[c.branch], BRANCH_YY[c.branch]);
+      return '<div class="pillar"><div class="pillar-label">' + c.label + '</div><div class="sipsung">' + topSip + '</div><div class="glyph ' + EL_CLASS[STEM_EL[c.stem]] + '"><div class="hanja">' + STEMS_HJ[c.stem] + '</div><div class="kor">' + STEMS[c.stem] + '</div></div><div class="glyph ' + EL_CLASS[BRANCH_EL[c.branch]] + '"><div class="hanja">' + BRANCHES_HJ[c.branch] + '</div><div class="kor">' + BRANCHES[c.branch] + '</div></div><div class="sipsung">' + botSip + '</div></div>';
+    }).join('');
+  }
+
+  function ghBarRows(counts) {
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    return counts.map(function (cnt, idx) {
+      var pct = total ? Math.round(cnt / total * 100) : 0;
+      return '<div class="el-row"><span>' + EL_NAME[idx] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + EL_COLOR[idx] + '"></div></div><span style="text-align:right;font-weight:600">' + cnt + '개</span></div>';
+    }).join('');
+  }
+
+  function heavenRel(s1, s2) {
+    var d1 = s1.dStem, d2 = s2.dStem;
+    var el1 = STEM_EL[d1], el2 = STEM_EL[d2];
+    var key = Math.min(d1, d2) + '-' + Math.max(d1, d2);
+    var combo = HEAVEN_COMBOS[key];
+    if (combo) {
+      return {
+        kind: '합', score: 14, badge: combo.name,
+        short: combo.name + '으로 두 일간이 맞물려 처음부터 끌림과 정서적 친밀감이 강한 조합이에요.'
+      };
+    }
+    if ((el1 + 1) % 5 === el2 || (el2 + 1) % 5 === el1) {
+      var giver = (el1 + 1) % 5 === el2 ? 1 : 2;
+      var recv = giver === 1 ? 2 : 1;
+      var gEl = giver === 1 ? el1 : el2, rEl = recv === 1 ? el1 : el2;
+      return {
+        kind: '상생', score: 10, badge: '상생',
+        short: P[giver].who + '의 ' + EL_NAME[gEl] + ' 기운이 ' + P[recv].who + '의 ' + EL_NAME[rEl] + ' 기운을 북돋아 주는 상생 구조로, 함께 있을 때 서로의 의욕이 올라가요.'
+      };
+    }
+    if (el1 === el2) {
+      return {
+        kind: '비화', score: 6, badge: '비화',
+        short: '두 사람 모두 ' + EL_NAME[el1] + ' 일간이라 가치관과 생활 템포가 비슷하고 편안한 사이예요.'
+      };
+    }
+    return {
+      kind: '상극', score: -2, badge: '상극 · 조율 필요',
+      short: EL_NAME[el1] + ' × ' + EL_NAME[el2] + ' 서로 다른 오행이 만나 강하게 끌리지만, 표현 방식 차이에서 오는 오해를 조심해야 해요.'
+    };
+  }
+
+  function iljiRel(s1, s2) {
+    var b1 = s1.dBranch, b2 = s2.dBranch;
+    var j1 = BRANCHES[b1] + BRANCHES_HJ[b1], j2 = BRANCHES[b2] + BRANCHES_HJ[b2];
+    if (b1 === b2) {
+      return { kind: '동일', score: 2, badge: '동일 일지', short: '일지가 둘 다 ' + j1 + '이라 생각이 닮아 편하지만, 고집이 부딪히면 누가 양보할지 정하는 게 좋아요.' };
+    }
+    if (hasPair(YUKHAP_PAIRS, b1, b2)) {
+      return { kind: '육합', score: 8, badge: '육합(六合)', short: '일지 ' + j1 + ' × ' + j2 + ' 육합(六合)으로 정이 깊어지고 현실적인 생활 합도 잘 맞아요.' };
+    }
+    var sg = null;
+    for (var gi = 0; gi < SAMHAP_GROUPS.length; gi++) {
+      if (SAMHAP_GROUPS[gi].branches.indexOf(b1) >= 0 && SAMHAP_GROUPS[gi].branches.indexOf(b2) >= 0) { sg = SAMHAP_GROUPS[gi]; break; }
+    }
+    if (sg) {
+      return { kind: '삼합', score: 6, badge: '삼합(반합)', short: '일지 ' + j1 + ' × ' + j2 + '로 ' + sg.name + ' 삼합(반합)을 이뤄, 함께 목표를 이룰 때 시너지가 커요.' };
+    }
+    if (Math.abs(b1 - b2) === 6) {
+      return { kind: '충', score: -5, badge: '충(沖)', short: '일지 ' + j1 + ' × ' + j2 + ' 충(沖)으로 생각과 생활 방식이 정반대라, 예민할 때 부딪히기 쉬워요.' };
+    }
+    if (HYUNG_GROUPS.some(function (g) { return g.indexOf(b1) >= 0 && g.indexOf(b2) >= 0; })) {
+      return { kind: '형', score: -3, badge: '형(刑)', short: '일지 ' + j1 + ' × ' + j2 + ' 형(刑)으로 가까울수록 서운함과 예민함을 다스려야 해요.' };
+    }
+    if (hasPair(HAE_PAIRS, b1, b2)) {
+      return { kind: '해', score: -2, badge: '해(害)', short: '일지 ' + j1 + ' × ' + j2 + ' 해(害)로 사소한 말 한마디에 서운함이 쌓이기 쉬워요.' };
+    }
+    return { kind: '무난', score: 2, badge: '무난한 흐름', short: '일지 ' + j1 + ' × ' + j2 + '는 직접 합충이 없어 큰 기복 없이 무난하게 어우러져요.' };
+  }
+
+  function ghShowErr(msg) {
+    var errEl = $('ghErrMsg');
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+
+  $('ghCalcBtn').addEventListener('click', function () {
+    var errEl = $('ghErrMsg');
+    errEl.style.display = 'none'; errEl.textContent = '';
+    var d1v = $('ghD1').value, d2v = $('ghD2').value;
+    if (!d1v && !d2v) { ghShowErr('두 분의 생년월일을 모두 입력해 주세요.'); return; }
+    if (!d1v) { ghShowErr('나(첫 번째 사람)의 생년월일을 선택해 주세요.'); return; }
+    if (!d2v) { ghShowErr('상대방(두 번째 사람)의 생년월일을 선택해 주세요.'); return; }
+    var p1 = ghResolve('ghD1', 'ghC1', 'ghG1', 'ghT1');
+    var p2 = ghResolve('ghD2', 'ghC2', 'ghG2', 'ghT2');
+    if (p1.err || p2.err) {
+      var msgs = [];
+      if (p1.err) msgs.push('나: ' + p1.err);
+      if (p2.err) msgs.push('상대방: ' + p2.err);
+      ghShowErr(msgs.join(' / '));
+      return;
+    }
+    var s1 = p1.saju, s2 = p2.saju, c1 = p1.counts, c2 = p2.counts;
+    var el1 = STEM_EL[s1.dStem], el2 = STEM_EL[s2.dStem];
+    var j1 = BRANCHES[s1.dBranch] + BRANCHES_HJ[s1.dBranch], j2 = BRANCHES[s2.dBranch] + BRANCHES_HJ[s2.dBranch];
+    var heaven = heavenRel(s1, s2);
+    var ilji = iljiRel(s1, s2);
+
+    var min1 = Math.min.apply(null, c1), min2 = Math.min.apply(null, c2);
+    var max1 = Math.max.apply(null, c1), max2 = Math.max.apply(null, c2);
+    var lack1 = c1.map(function (v, i) { return v === min1 ? i : -1; }).filter(function (i) { return i >= 0; });
+    var lack2 = c2.map(function (v, i) { return v === min2 ? i : -1; }).filter(function (i) { return i >= 0; });
+    var strong1 = c1.map(function (v, i) { return v === max1 ? i : -1; }).filter(function (i) { return i >= 0; });
+    var strong2 = c2.map(function (v, i) { return v === max2 ? i : -1; }).filter(function (i) { return i >= 0; });
+    var help1 = lack1.filter(function (i) { return c2[i] >= 2; });
+    var help2 = lack2.filter(function (i) { return c1[i] >= 2; });
+    var compBadge = (help1.length && help2.length) ? '서로 보완' : ((help1.length || help2.length) ? '한쪽 보완' : '결이 비슷함');
+
+    var score = 76 + heaven.score + ilji.score + (help1.length ? 3 : 0) + (help2.length ? 3 : 0);
+    score = Math.max(68, Math.min(97, score));
+    var relSum = heaven.score + ilji.score;
+    var scoreTag;
+    if (relSum >= 20) scoreTag = '천생연분에 가까운 궁합';
+    else if (relSum >= 11) scoreTag = '서로 채워 주는 좋은 궁합';
+    else if (relSum >= 4) scoreTag = '편안하게 오래 가는 궁합';
+    else if (relSum >= -2) scoreTag = '노력만큼 깊어지는 궁합';
+    else scoreTag = '다름을 맞춰 가는 궁합';
+
+    var compShort = '';
+    if (help1.length) compShort += '상대방이 나에게 부족한 ' + arrStr(help1) + ' 기운을 채워 줘요. ';
+    if (help2.length) compShort += '내가 상대방에게 부족한 ' + arrStr(help2) + ' 기운을 보완해 줘요.';
+    if (!help1.length && !help2.length) compShort = '두 사람의 오행 결이 비슷해 취향은 잘 맞는 편이에요.';
+
+    /* 1. 궁합 종합 풀이 */
+    $('ghScoreNum').textContent = score + '점';
+    $('ghScoreTag').textContent = scoreTag;
+    $('ghScoreBadge').textContent = STEMS[s1.dStem] + BRANCHES[s1.dBranch] + ' × ' + STEMS[s2.dStem] + BRANCHES[s2.dBranch];
+    $('ghPairGrid').innerHTML =
+      '<div class="p-box"><div class="who">나 · ' + ANIMALS[s1.yBranch] + '</div><div class="ilju">' + STEMS[s1.dStem] + BRANCHES[s1.dBranch] + '일주</div><div class="el">' + STEMS_HJ[s1.dStem] + BRANCHES_HJ[s1.dBranch] + ' · ' + EL_NAME[el1] + ' 기운</div></div>' +
+      '<div class="p-box"><div class="who">상대방 · ' + ANIMALS[s2.yBranch] + '</div><div class="ilju">' + STEMS[s2.dStem] + BRANCHES[s2.dBranch] + '일주</div><div class="el">' + STEMS_HJ[s2.dStem] + BRANCHES_HJ[s2.dBranch] + ' · ' + EL_NAME[el2] + ' 기운</div></div>';
+    $('ghScoreSummary').innerHTML = heaven.short + ' ' + ilji.short + (compShort ? ' ' + compShort.trim() : '');
+    $('ghKeywords').innerHTML = ['일간 ' + heaven.badge, '일지 ' + ilji.badge, '오행 ' + compBadge].map(function (t) { return '<span class="tag-chip">#' + t + '</span>'; }).join('');
+
+    /* 2. 두 사람 사주 원국 비교 */
+    $('ghPillarBlock1').innerHTML = '<div class="person-block-title"><span>나 · ' + STEMS[s1.yStem] + BRANCHES[s1.yBranch] + '년 (' + ANIMALS[s1.yBranch] + ')</span><span class="meta">일주 ' + STEMS[s1.dStem] + BRANCHES[s1.dBranch] + ' · ' + STEMS_HJ[s1.dStem] + BRANCHES_HJ[s1.dBranch] + '</span></div><div class="pillars">' + ghPillarHTML(s1) + '</div>';
+    $('ghPillarBlock2').innerHTML = '<div class="person-block-title"><span>상대방 · ' + STEMS[s2.yStem] + BRANCHES[s2.yBranch] + '년 (' + ANIMALS[s2.yBranch] + ')</span><span class="meta">일주 ' + STEMS[s2.dStem] + BRANCHES[s2.dBranch] + ' · ' + STEMS_HJ[s2.dStem] + BRANCHES_HJ[s2.dBranch] + '</span></div><div class="pillars">' + ghPillarHTML(s2) + '</div>';
+
+    /* 3. 오행 상보성 */
+    $('ghCompBadge').textContent = compBadge;
+    $('ghElPerson1').textContent = '나 · ' + STEMS[s1.dStem] + BRANCHES[s1.dBranch] + '일주 (' + c1.map(function (v, i) { return SHORT[i] + ' ' + v; }).join(' · ') + ')';
+    $('ghElPerson2').textContent = '상대방 · ' + STEMS[s2.dStem] + BRANCHES[s2.dBranch] + '일주 (' + c2.map(function (v, i) { return SHORT[i] + ' ' + v; }).join(' · ') + ')';
+    $('ghElBars1').innerHTML = ghBarRows(c1);
+    $('ghElBars2').innerHTML = ghBarRows(c2);
+    var compSum = '나의 사주는 ' + arrStr(strong1) + ' 기운이 강하고, 부족한 기운은 ' + arrStr(lack1) + '입니다. 상대방은 ' + arrStr(strong2) + ' 기운이 강하고, 부족한 기운은 ' + arrStr(lack2) + '입니다.';
+    if (help1.length) compSum += ' 상대방의 원국에 ' + help1.map(function (i) { return SHORT[i] + ' ' + c2[i] + '개'; }).join('·') + '의 ' + arrStr(help1) + ' 기운이 있어 내가 부족한 부분을 채워 줘요.';
+    if (help2.length) compSum += ' 내 원국에 ' + help2.map(function (i) { return SHORT[i] + ' ' + c1[i] + '개'; }).join('·') + '의 ' + arrStr(help2) + ' 기운이 있어 상대방에게 부족한 부분을 보완해 줘요.';
+    if (!help1.length && !help2.length) compSum += ' 두 사람 모두 비어 있는 오행이 겹치지 않아 취향과 결은 잘 맞는 편이에요.';
+    $('ghCompSummary').innerHTML = compSum;
+
+    /* 4. 일간 · 일지 핵심 */
+    $('ghCoreBadge').textContent = heaven.badge + ' · ' + ilji.badge;
+    $('ghCoreList').innerHTML =
+      '<li><b>일간 ' + STEMS[s1.dStem] + STEMS_HJ[s1.dStem] + ' × ' + STEMS[s2.dStem] + STEMS_HJ[s2.dStem] + ' — ' + heaven.badge + '</b><br>' + heaven.short + '</li>' +
+      '<li><b>일지 ' + j1 + ' × ' + j2 + ' — ' + ilji.badge + '</b><br>' + ilji.short + '</li>';
+
+    /* 5. 갈등 포인트 */
+    var conflictItems = [];
+    if (heaven.kind === '상극') {
+      conflictItems.push('<b>표현 방식의 차이</b><br>두 일간이 ' + EL_NAME[el1] + ' × ' + EL_NAME[el2] + ' 상극 구조예요. 서로 좋은 말도 다르게 들릴 수 있으니, 지적하기 전에 “나는 ~해서 서운했어”처럼 내 감정을 주어로 말해 보세요.');
+    } else if (heaven.kind === '합') {
+      conflictItems.push('<b>정이 깊은 만큼 기대도 커짐</b><br>' + heaven.badge + '으로 정서적 끌림이 강한 조합이에요. 상대가 알아서 해 주리라 기대하기보다 원하는 바를 말로 확인해 보세요.');
+    } else if (heaven.kind === '상생') {
+      conflictItems.push('<b>기운이 한쪽으로 쏠리기 쉬움</b><br>배려하는 쪽은 지치지 않게 자기 시간을 챙기고, 받는 쪽은 고마움을 말로 자주 표현하세요.');
+    } else {
+      conflictItems.push('<b>닮은 성향끼리의 고집 대결</b><br>두 사람 모두 ' + EL_NAME[el1] + ' 일간이라 생각이 비슷한 만큼 양보 경쟁이 생기기 쉬워요. 번갈아 결정권을 갖는 규칙이 좋아요.');
+    }
+    if (ilji.kind === '충') conflictItems.push('<b>생활 리듬의 정면 충돌</b><br>일지 ' + j1 + ' × ' + j2 + ' 충(沖)은 계획·취향·생활 습관이 정반대로 갈리기 쉬운 자리예요. 큰 결정 전에는 각자 생각을 적어 오거나 하루 묵혀 두는 규칙을 정해 보세요.');
+    else if (ilji.kind === '형') conflictItems.push('<b>가까울수록 쌓이는 서운함</b><br>일지 ' + j1 + ' × ' + j2 + ' 형(刑)은 말실수와 문서 문제가 생기기 쉬워요. 서운한 점은 그날 안에 부드럽게 말하고, 지나간 일은 다시 꺼내지 않는 게 좋아요.');
+    else if (ilji.kind === '해') conflictItems.push('<b>사소한 말실수에서 오는 오해</b><br>일지 ' + j1 + ' × ' + j2 + ' 해(害)는 바쁠 때 연락이 뜸해지면 오해가 쌓이기 쉬워요. 짧은 안부 연락을 습관으로 삼아 보세요.');
+    else if (ilji.kind === '동일') conflictItems.push('<b>양보 경쟁과 밀고 당기기</b><br>두 일지가 같아 생각이 닮은 만큼 주도권 다툼이 생기기 쉬워요. 일정과 역할을 미리 나눠 두면 편해요.');
+    else if (ilji.kind === '무난') conflictItems.push('<b>큰 갈등 없이 편안한 구조</b><br>일지가 서로 부딪히지 않아 편안하지만, 너무 편한 나머지 표현을 아끼면 서운함이 생길 수 있어요. 고마움과 다정한 말을 아끼지 마세요.');
+    var commonLack = lack1.filter(function (i) { return lack2.indexOf(i) >= 0; });
+    var commonStrong = strong1.filter(function (i) { return strong2.indexOf(i) >= 0; });
+    if (commonLack.length) conflictItems.push('<b>같은 곳에서 함께 지침</b><br>두 사람 모두 ' + arrStr(commonLack) + ' 기운이 부족해요. 같은 방식으로 지칠 때 서로를 탓하기보다, 함께 ' + arrStr(commonLack) + ' 기운을 채우는 활동을 해 보세요.');
+    if (commonStrong.length && (max1 >= 3 || max2 >= 3)) conflictItems.push('<b>강한 기운이 겹칠 때</b><br>두 사람 모두 ' + arrStr(commonStrong) + ' 기운이 강한 편이에요. 같은 기운이 부딪히면 고집이 세지니, 상대 의견을 한 번 더 요약해 주세요.');
+    if (heaven.kind === '합' && ilji.kind === '충') conflictItems.push('<b>끌림과 부딪힘이 함께 오는 구조</b><br>일간은 합으로 강하게 끌리는데 일지는 충으로 생활 방식이 부딪혀요. 감정이 식을 때 편안함이 서운함으로 바뀌지 않게, 애정 표현을 따로 자주 해 주세요.');
+    $('ghConflictBadge').textContent = '일간 ' + heaven.badge + ' · 일지 ' + ilji.badge;
+    $('ghConflictList').innerHTML = conflictItems.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    /* 6. 시기별 궁합 · 2027년 애정 흐름 */
+    var y1s = getSipsung(s1.dStem, STEM_EL[3], STEM_YY[3]), y1b = getSipsung(s1.dStem, BRANCH_EL[7], BRANCH_YY[7]);
+    var y2s = getSipsung(s2.dStem, STEM_EL[3], STEM_YY[3]), y2b = getSipsung(s2.dStem, BRANCH_EL[7], BRANCH_YY[7]);
+    var yr1 = BRANCH_REL_2027[s1.dBranch].rel, yr2 = BRANCH_REL_2027[s2.dBranch].rel;
+    $('ghTimingBadge').textContent = '2027 丁未';
+    $('ghTimingSummary').innerHTML = '2027 정미년에는 천간 <strong>정화(丁火)</strong>가 나에게 <strong>' + y1s + '</strong>, 상대방에게 <strong>' + y2s + '</strong>으로, 지지 <strong>미토(未土)</strong>가 나에게 <strong>' + y1b + '</strong>, 상대방에게 <strong>' + y2b + '</strong>으로 들어와요. 일지와 未의 관계는 나는 ' + yr1 + ', 상대방은 ' + yr2 + '이에요.';
+    var Q_MONTHS = [
+      { label: '1~3월', title: '봄 · 시작', months: [1, 2, 3] },
+      { label: '4~6월', title: '초여름 · 도전', months: [4, 5, 6] },
+      { label: '7~9월', title: '늦여름~가을 · 결실', months: [7, 8, 9] },
+      { label: '10~12월', title: '겨울 · 충전', months: [10, 11, 12] }
+    ];
+    $('ghTimingList').innerHTML = Q_MONTHS.map(function (q) {
+      var rows = [];
+      [[s1.dBranch, '나'], [s2.dBranch, '상대방']].forEach(function (pp) {
+        var hits = [];
+        q.months.forEach(function (mm) {
+          var mr = branchMonthRel(pp[0], mm % 12);
+          if (mr) hits.push({ mm: mm, mr: mr });
+        });
+        hits.sort(function (a, b) { return b.mr.pri - a.mr.pri; });
+        hits.slice(0, 2).forEach(function (h) {
+          rows.push('<b>' + pp[1] + ' · ' + h.mm + '월 ' + BRANCHES[h.mm % 12] + BRANCHES_HJ[h.mm % 12] + ' — ' + h.mr.name + '</b> ' + h.mr.short + '.');
+        });
+      });
+      var qt = rows.length ? rows.join('<br>') : '이 분기에는 두 사람 일지와 직접 합충이 없어 큰 굴곡 없이 안정적으로 흐르는 시기예요.';
+      return '<div class="quarter"><div><div class="q-label">' + q.label + '</div><div class="q-title">' + q.title + '</div></div><div class="q-text">' + qt + '</div></div>';
+    }).join('');
+
+    /* 7. 소통 처방 */
+    var ELEM_TALK = [
+      '갓 자란 나무처럼 곧게 뻗으려는 스타일이에요. “이렇게 해 보자”처럼 방향을 함께 그려 주면 마음이 열려요.',
+      '불처럼 감정이 즉각 드러나는 스타일이에요. 반응이 오면 금방 풀리니, 무관심으로 대하지 않는 게 무엇보다 중요해요.',
+      '산처럼 묵직하게 자리를 지키는 스타일이에요. 말보다 꾸준한 약속과 함께 있어 주는 시간이 마음을 엽니다.',
+      '칼날과 보석처럼 기준이 분명한 스타일이에요. 핵심만 담백하게 말해 주고, 고칠 점은 한 가지씩만 전하세요.',
+      '물처럼 흐름을 읽는 스타일이에요. 속마음을 짐작하지 말고 자주 물어봐 주면 안심해요.'
+    ];
+    var HEAVEN_FIX = {
+      '합': '이미 정서적 호흡이 잘 맞아요. 고마움과 애정을 말로 자주 표현하면 합의 기운이 더 살아나요.',
+      '상생': '한쪽이 주는 기운이 큰 구조예요. 받는 쪽은 고마움을 표현하고, 주는 쪽은 지치지 않게 자기 시간을 꼭 챙기세요.',
+      '비화': '결이 비슷해 편하지만 같은 방식만 고집하면 지루해질 수 있어요. 번갈아 선택의 기회를 주세요.',
+      '상극': '다름이 끌림이 되는 구조예요. 바로 고치려 하지 말고, 상대 말을 한 번 더 요약해 주는 것만으로 오해가 크게 줄어요.'
+    };
+    var ILJI_FIX = {
+      '육합': '함께 계획하고 약속을 자주 쌓으면 관계가 육합처럼 단단해져요.',
+      '삼합': '여행·공부·저축처럼 함께하는 목표를 하나 두면 시너지가 커요.',
+      '충': '데이트와 일정은 미리 정해 두고, 화가 난 날은 당일 결정을 미루는 규칙을 정해 보세요.',
+      '형': '서운한 점은 그날 안에 부드럽게 말하고, 말실수는 바로 사과하는 규칙이 좋아요.',
+      '해': '바쁠 때 연락이 뜸해지면 오해가 생기기 쉬워요. 짧은 안부 연락을 습관으로 삼아 보세요.',
+      '동일': '생각이 비슷한 만큼 양보 경쟁이 생길 수 있어요. 번갈아 결정권을 갖는 규칙이 좋아요.',
+      '무난': '큰 갈등 없이 편안한 구조예요. 평소 감사 인사를 아끼지 않으면 오래 안정적으로 가요.'
+    };
+    var pre = [];
+    pre.push('<b>나 · ' + STEMS[s1.dStem] + STEMS_HJ[s1.dStem] + ' 일간에게 통하는 말법</b><br>' + ELEM_TALK[el1]);
+    pre.push('<b>상대방 · ' + STEMS[s2.dStem] + STEMS_HJ[s2.dStem] + ' 일간에게 통하는 말법</b><br>' + ELEM_TALK[el2]);
+    pre.push('<b>두 사람 사이의 처방</b><br>' + HEAVEN_FIX[heaven.kind]);
+    pre.push('<b>일상에서의 처방</b><br>' + ILJI_FIX[ilji.kind]);
+    if (help1.length || help2.length) {
+      var helpTxt = '';
+      if (help1.length) helpTxt += '상대방은 나에게 부족한 ' + arrStr(help1) + ' 기운을 채워 줘요. ' + arrStr(help1) + ' 기운이 필요한 일은 상대방의 의견을 빌려 보세요. ';
+      if (help2.length) helpTxt += '나는 상대방에게 부족한 ' + arrStr(help2) + ' 기운을 보완해 줘요. 내가 가진 ' + arrStr(help2) + ' 기운으로 상대방의 결정을 도와주세요.';
+      pre.push('<b>서로 채워 주는 법</b><br>' + helpTxt.trim());
+    } else {
+      pre.push('<b>서로 채워 주는 법</b><br>두 사람의 오행 결이 비슷해 서로 부족한 곳도 비슷해요. 함께 ' + arrStr(lack1) + ' 기운을 채우는 산책·독서·화분 같은 루틴을 만들어 보세요.');
+    }
+    $('ghPrescriptionList').innerHTML = pre.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    var ra = $('ghResultArea');
+    ra.classList.remove('hidden');
+    if (ra.scrollIntoView) ra.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+
+/* ── 작명 모듈 (전체 무료 풀이) ── */
+(function () {
+  var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var CHO_EL = { 'ㄱ': 0, 'ㄲ': 0, 'ㅋ': 0, 'ㄴ': 1, 'ㄷ': 1, 'ㄸ': 1, 'ㄹ': 1, 'ㅌ': 1, 'ㅇ': 2, 'ㅎ': 2, 'ㅅ': 3, 'ㅆ': 3, 'ㅈ': 3, 'ㅉ': 3, 'ㅊ': 3, 'ㅁ': 4, 'ㅂ': 4, 'ㅃ': 4, 'ㅍ': 4 };
+  var SHORT = ['목', '화', '토', '금', '수'];
+  var LACK_MEAN = ['성장·도전·추진력', '열정·표현력·기쁨', '안정·신뢰·중심', '결단·원칙·재물 감각', '지혜·유연함·소통'];
+  /* ── 4격 · 추천 이름 조합 헬퍼 ── */
+  var EL_GEN = [4, 0, 1, 2, 3];
+  function geokClass(g) { if (g === '길') return 'suri-good'; if (g === '흉') return 'suri-bad'; return 'suri-mix'; }
+
+  /* ── 자연스러운 현대 이름 풀 — "이름2자+한자2자+성별(F여·M남·N공용)+순위(1~3)" ──
+     부족 오행 보완(자원오행·발음오행·원형이정 81수리·음양)은 그대로 두고, 후보를 실제로 쓰는 이름 1,223선으로 한정 */
+  var NAME_POOL_RAW = "서윤瑞潤F1|서아瑞雅F1|서연瑞娟F1|서현瑞賢F1|서진瑞珍F1|서은瑞恩F1|서린瑞潾F2|서하瑞夏F1|서영瑞瑛F2|서정瑞貞F2|서원瑞媛F2|서주瑞珠F3|서빈瑞彬F2|서우瑞佑F2|서호瑞皓F3|서안瑞安F3|지아智雅F1|지윤智潤N1|지유智裕F1|지은智恩F1|지현智賢N1|지수智秀N1|지연智妍F1|지원智元N1|지민智敏N1|지안智安N1|지영智瑛F1|지희智熙F1|지선智善F1|지인智仁F1|지효智孝F2|하윤夏潤N1|하은夏恩F1|하린夏潾F1|하연夏娟F1|하진夏振N1|하영夏瑛F1|하정夏貞F1|하민夏敏F1|하안夏安F2|수아秀雅F1|수연秀娟F1|수빈秀彬F1|수민秀敏F1|수현秀賢F1|수진秀珍F1|수정秀貞F1|수원秀媛F2|수지秀智F1|수인秀仁F2|수하秀夏F2|수린秀潾F2|수안秀安F2|수영秀瑛F1|수희秀熙F2|예은睿恩F1|예원睿媛F1|예린睿潾F1|예나睿娜F1|예진睿珍F1|예서睿瑞F1|예지睿智F1|예하睿夏F1|예주睿珠F1|예빈睿彬F1|예현睿賢F1|예영睿瑛F1|예아睿雅F1|예연睿娟F2|예담睿淡F2|예안睿安F2|예윤睿潤F1|유나柔娜F1|유진裕珍N1|유하裕夏F1|유빈裕彬F1|유주裕珠F1|유정裕貞F1|유림裕琳F1|유연柔娟F1|유서裕瑞F1|유안裕安N1|유영裕瑛F1|유리柔莉F2|유채柔彩F1|유미柔美F2|유선裕善F2|유원裕媛F1|유민裕敏N1|나윤娜潤F1|나은娜恩F1|나연娜娟F1|나현娜賢F1|나희娜熙F1|나영娜瑛F1|나경娜慶F1|나리娜莉F1|나진娜珍F1|나림娜琳F1|채원彩媛F1|채은彩恩F1|채아彩雅F1|채린彩潾F1|채윤彩潤F1|채연彩娟F1|채진彩珍F1|채민彩敏F1|채희彩熙F1|채하彩夏F1|채빈彩彬F1|채영彩瑛F1|채정彩貞F1|채주彩珠F1|채이彩怡F1|채안彩安F2|채서彩瑞F1|채수彩秀F1|채우彩佑F1|다은多恩F1|다인多仁F1|다연多娟F1|다현多賢F1|다윤多潤F1|다정多情F1|다희多熙F1|다빈多彬F1|다영多瑛F1|다진多珍F1|다민多敏F1|다원多媛F1|소윤昭潤F1|소연昭娟F1|소은昭恩F1|소하昭夏F1|소민昭敏F1|소진昭珍F1|소현昭賢F1|소정昭貞F1|소영昭瑛F1|소희昭熙F1|소빈昭彬F1|소원昭媛F1|소이昭怡F1|소주昭珠F1|소안昭安F1|소미昭美F1|소담素淡F1|소선昭善F1|소운昭雲F1|소라昭羅F1|소림昭琳F1|아린雅潾F1|아윤雅潤F1|아연雅娟F1|아영雅瑛F1|아현雅賢F1|아진雅珍F1|아인雅仁F1|아정雅貞F1|아라雅羅F1|아서雅瑞F1|아람雅嵐F1|윤아潤雅F1|윤서潤瑞F1|윤지潤智F1|윤하潤夏F1|윤수潤秀F1|윤정潤貞F1|윤슬潤瑟F1|윤채潤彩F1|윤빈潤彬F1|윤진潤珍N1|윤민潤敏F1|윤은潤恩F1|윤주潤珠F1|윤영潤瑛F1|시아詩雅F1|시은詩恩F1|시연詩娟F1|시윤時潤N1|시현時賢N1|시진施珍N1|시영詩瑛F1|시정詩貞F1|시하詩夏F1|시원時源N1|시온時溫N1|시안時安N1|시민時敏N1|시우時佑N1|민서敏瑞N1|민아敏雅F1|민지敏智F1|민정敏貞F1|민영敏瑛F1|민주敏珠F1|민경敏敬F1|민수敏秀N1|민하敏夏F1|민채敏彩F1|민선敏善F1|민은敏恩F1|현서賢瑞F1|현아賢雅F1|현지賢智F1|현정賢貞F1|현주賢珠F1|현수賢秀F1|현희賢熙F1|현민賢敏F1|현채賢彩F1|현은賢恩F1|현진賢珍F1|현빈賢彬F1|은서恩瑞F1|은아恩雅F1|은지恩智F1|은정恩貞F1|은주恩珠F1|은영恩瑛F1|은수恩秀F1|은하恩夏F1|은혜恩惠F1|은민恩敏F1|은채恩彩F1|은현恩賢F1|은슬恩瑟F1|은원恩媛F1|은진恩珍F1|은선恩善F1|혜원慧媛F1|혜인慧仁F1|혜린慧潾F1|혜진慧珍F1|혜민慧敏F1|혜수惠秀F1|혜정慧貞F1|혜주慧珠F1|혜윤慧潤F1|혜나慧娜F1|혜연慧娟F1|혜아慧雅F1|혜서慧瑞F1|혜영慧瑛F1|혜은慧恩F1|혜선惠善F1|혜미惠美F1|혜빈慧彬F1|혜담慧淡F2|정아貞雅F1|정은貞恩F1|정민正敏N1|정현正賢N1|정윤正潤N1|정선貞善F1|정하貞夏F1|정희貞熙F1|정수正秀N1|정영貞瑛F1|정진貞珍F1|정원正元N1|정주貞珠F1|정빈貞彬F1|정서貞瑞F1|정인貞仁F1|영은瑛恩F1|영아瑛雅F1|영지瑛智F1|영서瑛瑞F1|영주瑛珠F1|영진永珍N1|영현永賢N1|영채瑛彩F1|영빈瑛彬F1|영수永秀N1|영하永夏F1|영정瑛貞F1|세아世雅F1|세은世恩F1|세연世娟F1|세윤世潤N1|세린世潾F1|세빈世彬F1|세진世珍N1|세현世賢N1|세영世瑛F1|세희世熙F1|세정世貞F1|세원世源N1|세하世夏F1|세주世珠F1|세인世仁N1|세리世莉F1|세미世美F1|세라世羅F1|가은佳恩F1|가연佳娟F1|가윤佳潤F1|가현佳賢F1|가영佳瑛F1|가인佳仁F1|가희佳熙F1|가빈佳彬F1|가아佳雅F1|가진佳珍F1|가주佳珠F1|가하佳夏F1|가원佳媛F1|가수佳秀F1|가이佳怡F1|가정佳貞F1|가서佳瑞F1|가림佳琳F1|보민保敏F1|보영保瑛F1|보아寶雅F1|보현寶賢F1|보라寶羅F1|보경寶慶F1|보미寶美F1|보은寶恩F1|보진寶珍F1|보원寶媛F1|보연寶娟F1|주아珠雅F1|주은珠恩F1|주연珠娟F1|주하珠夏F1|주현周賢N1|주희珠熙F1|주원周元N1|주빈珠彬F1|주영周瑛N1|주미珠美F1|주진周珍N1|주선珠善F1|희연熙娟F1|희원熙媛F1|희수熙秀F1|희정熙貞F1|희주熙珠F1|희아熙雅F1|희진熙珍F1|희선熙善F1|희서熙瑞F1|희은熙恩F1|희빈熙彬F1|희영熙瑛F1|선아善雅F1|선영善瑛F1|선주善珠F1|선민宣敏N1|선하善夏F1|선은善恩F1|선정善貞F1|선희善熙F1|선미善美F1|선진善珍F1|선빈善彬F1|선원善媛F1|선우善雨F2|선서善瑞F1|선수善秀F1|선지善智F1|온아溫雅F1|온유溫柔F1|온하溫夏F1|온서溫瑞F1|온지溫智F1|온희溫熙F1|온은溫恩F1|온빈溫彬F1|온주溫珠F1|온영溫瑛F1|초아初雅F1|초연初娟F1|초원初媛F1|초희初熙F1|초은初恩F1|초하初夏F1|초이初怡F1|초빈初彬F1|초진初珍F1|초민初敏F1|초서初瑞F1|여진如珍F1|여원如媛F1|여연如娟F1|여하如夏F1|여은如恩F1|여빈如彬F1|여정如貞F1|여서如瑞F1|원아媛雅F1|원지媛智F1|원영媛瑛F1|원희媛熙F1|원진媛珍F1|원하媛夏F1|원은媛恩F1|원빈媛彬F1|미소美笑F1|미연美娟F1|미진美珍F1|미현美賢F1|미주美珠F1|미나美娜F1|미서美瑞F1|미하美夏F1|미경美敬F1|미영美瑛F1|미선美善F1|미정美貞F1|미옥美玉F1|미채美彩F1|미빈美彬F1|미림美琳F1|미라美羅F1|해나海娜F1|해인海仁F1|해원海媛F1|해연海娟F1|해아海雅F1|해리海莉F1|해빈海彬F1|해주海珠F1|해은海恩F1|해정海貞F1|해영海瑛F1|해진海珍F1|해하海夏F1|하나夏娜F1|한나韓娜F1|라희羅熙F1|라윤羅潤F1|라원羅媛F1|라연羅娟F1|라현羅賢F1|라은羅恩F1|라미羅美F1|라빈羅彬F1|라하羅夏F1|라진羅珍F1|라영羅瑛F1|라서羅瑞F1|가람嘉嵐F1|슬아瑟雅F1|가온佳溫F1|도윤道潤M1|도현道賢M1|도훈道勳M1|도진道眞M1|도하道夏M1|도원道源M1|도영道瑛M1|도경道慶M1|도민道敏M1|도형道衡M1|도겸道謙M1|도인道仁M1|도성道成M1|도호道浩M1|도우道佑M1|도준道俊M1|도환道煥M1|시훈時勳M1|시환時煥M1|시호時浩M1|시준時俊M1|시찬時燦M1|시후時厚M1|시성時成M1|시한時翰M1|주안周安M1|주호周浩M1|주혁周赫M1|주성周成M1|주민周敏M1|주환周煥M1|주찬周燦M1|하준夏準M1|하람夏嵐M1|하현夏賢M1|하성夏成M1|하호夏浩M1|하주夏周M1|하원夏元M1|하온夏溫M1|하경夏慶M1|하건夏建M1|하규夏奎M1|하담夏淡M1|준우俊佑M1|준호俊浩M1|준서俊瑞M1|준현俊賢M1|준혁俊赫M1|준영俊瑛M1|준수俊秀M1|준희俊熙M1|준민俊敏M1|준하俊夏M1|준원俊源M1|준성俊成M1|준건俊建M1|준규俊奎M1|준찬俊燦M1|준빈俊彬M1|준재俊才M1|준환俊煥M1|준한俊翰M1|지호智浩M1|지훈智勳M1|지우智宇M1|지후智厚M1|지성智成M1|지환智煥M1|지상智相M1|지한智翰M1|지혁智赫M1|지겸智謙M1|지서智瑞M1|지하智夏M1|지준智俊M1|민준敏俊M1|민재敏才M1|민호敏浩M1|민성敏成M1|민규敏奎M1|민혁敏赫M1|민우敏佑M1|민찬敏燦M1|민건敏建M1|민제敏齊M1|민석敏石M1|민기敏基M1|민한敏翰M1|민환敏煥M1|민진敏珍M1|민빈敏彬M1|민형敏衡M1|우진宇珍M1|우빈宇彬M1|우주宇宙M1|우성宇成M1|우현宇賢M1|우민宇敏M1|우찬宇贊M1|우혁宇赫M1|우준宇俊M1|우영宇瑛M1|우석宇石M1|우하宇夏M1|우원宇元M1|우호宇浩M1|우담宇淡M1|우재宇才M1|우경宇慶M1|선호宣浩M1|선재宣才M1|선준宣俊M1|선이宣怡M1|선경宣慶M1|선혁宣赫M1|선용宣容M1|선건宣建M1|선성宣成M1|건우建佑M1|건호建浩M1|건희建熙M1|건민建敏M1|건영建瑛M1|건준建俊M1|건혁建赫M1|건수建秀M1|건하建夏M1|건재建才M1|건환建煥M1|현우賢佑M1|현준賢俊M1|현성賢成M1|현호賢浩M1|현석賢石M1|현철賢哲M1|현규賢奎M1|현재賢才M1|현하賢夏M1|현일賢逸M1|승우承佑M1|승현承賢M1|승민承敏M1|승준承俊M1|승호承浩M1|승윤承潤M1|승재承才M1|승원承源M1|승하承夏M1|승진承進M1|승혁承赫M1|승빈承彬M1|승규承奎M1|승찬承燦M1|승후承厚M1|승한承翰M1|승환承煥M1|승기承基M1|승수承秀M1|승주承柱M1|승훈承勳M1|유준裕俊M1|유성裕成M1|유찬裕燦M1|유한裕翰M1|유현裕賢M1|유호裕浩M1|유재裕才M1|유규裕奎M1|유환裕煥M1|유건裕建M1|유혁裕赫M1|유승裕承M1|유석裕石M1|유경裕慶M1|재윤載潤M1|재원才元M1|재민才敏M1|재현才賢M1|재훈才勳M1|재호才浩M1|재우才佑M1|재성才成M1|재혁才赫M1|재영才瑛M1|재진才珍M1|재하才夏M1|재용才勇M1|재준才俊M1|재환才煥M1|재승才承M1|재석才石M1|재일才逸M1|재형才衡M1|재희才熙M1|재은才恩M1|재인才仁M1|재선才善M1|태윤泰潤M1|태준泰俊M1|태현泰賢M1|태민泰敏M1|태호泰浩M1|태양太陽M1|태우泰佑M1|태영泰瑛M1|태성泰成M1|태진泰珍M1|태원泰源M1|태하泰夏M1|태형泰衡M1|태규泰奎M1|태건泰建M1|태인泰仁M1|태빈泰彬M1|태산泰山M1|태승泰承M1|태선泰善M1|태서泰瑞M1|태용泰勇M1|태일泰逸M1|태주泰柱M1|태환泰煥M1|태오泰吾M1|태은泰恩M1|정우正佑M1|정훈正勳M1|정호正浩M1|정혁正赫M1|정재正才M1|정성正成M1|정후正厚M1|정환正煥M1|정규正奎M1|정찬正燦M1|정한正翰M1|정일正逸M1|정명正明M1|정운正運M1|정기正基M1|정석正石M1|영준永俊M1|영민永敏M1|영호永浩M1|영재永才M1|영성永成M1|영훈永勳M1|영원永源M1|영규永奎M1|영찬永燦M1|영환永煥M1|영우永佑M1|영석永石M1|영일永逸M1|영기永基M1|규민奎敏M1|규현奎賢M1|규호奎浩M1|규원奎源M1|규진奎珍M1|규성奎成M1|규영奎英M1|규찬奎燦M1|규빈奎彬M1|규하奎夏M1|규혁奎赫M1|규준奎俊M1|규환奎煥M1|규한奎翰M1|규석奎石M1|규재奎才M1|찬우燦佑M1|찬호燦浩M1|찬민燦敏M1|찬현燦賢M1|찬영燦瑛M1|찬혁燦赫M1|찬규燦奎M1|찬빈燦彬M1|찬주燦珠M1|찬서燦瑞M1|찬하燦夏M1|찬원燦源M1|찬희燦熙M1|찬한燦翰M1|찬은燦恩M1|동현東賢M1|동하東夏M1|동우東佑M1|동민東敏M1|동준東俊M1|동혁東赫M1|동영東瑛M1|동진東珍M1|동훈東勳M1|동호東浩M1|동원東元M1|동윤東潤M1|동찬東燦M1|동석東石M1|동규東奎M1|동한東翰M1|동수東秀M1|동주東柱M1|동건東建M1|동성東成M1|동재東才M1|동환東煥M1|동희東熙M1|동경東慶M1|동명東明M1|동일東逸M1|동인東仁M1|동운東運M1|동빈東彬M1|성민成敏M1|성준成俊M1|성현成賢M1|성호成浩M1|성우成佑M1|성윤成潤M1|성재成才M1|성훈成勳M1|성진成珍M1|성빈成彬M1|성규成奎M1|성원成源M1|성일成逸M1|성환成煥M1|성찬成燦M1|성한成翰M1|성수成秀M1|성혁成赫M1|성기成基M1|성용成容M1|성운成運M1|성주成柱M1|경수慶秀M1|경민慶敏M1|경호慶浩M1|경훈慶勳M1|경준慶俊M1|경환慶煥M1|경석慶石M1|경하慶夏M1|경서慶瑞M1|경찬慶燦M1|경한慶翰M1|경규慶奎M1|경재慶才M1|경태慶泰M1|경일慶逸M1|경진慶珍M1|경빈慶彬M1|경원慶源M1|경우慶佑M1|경인慶仁M1|기훈基勳M1|기현基賢M1|기성基成M1|기원基源M1|기석基石M1|기호基浩M1|기찬基燦M1|기민基敏M1|기영基瑛M1|기준基俊M1|기태基泰M1|기수基秀M1|기환基煥M1|기한基翰M1|기재基才M1|기도基道M1|기철基哲M1|철민哲敏M1|철호哲浩M1|철수哲秀M1|철진哲珍M1|철우哲佑M1|철환哲煥M1|철현哲賢M1|철영哲瑛M1|철한哲翰M1|철규哲奎M1|철재哲才M1|철성哲成M1|철희哲熙M1|종원宗元M1|종현宗賢M1|종민宗敏M1|종호宗浩M1|종훈宗勳M1|종우宗佑M1|종윤宗潤M1|종하宗夏M1|종찬宗燦M1|종혁宗赫M1|종석宗石M1|종규宗奎M1|종환宗煥M1|종한宗翰M1|종성宗成M1|종진宗珍M1|종수宗秀M1|종빈宗彬M1|종인宗仁M1|종대宗大M1|종일宗逸M1|종재宗才M1|종화宗和M1|인우仁佑M1|인호仁浩M1|인성仁成M1|인재仁才M1|인수仁秀M1|인혁仁赫M1|인규仁奎M1|인찬仁燦M1|인하仁夏M1|인영仁瑛M1|인한仁翰M1|인환仁煥M1|인준仁俊M1|인빈仁彬M1|인일仁逸M1|상우相佑M1|상현相賢M1|상민相敏M1|상준相俊M1|상호相浩M1|상윤相潤M1|상혁相赫M1|상진相珍M1|상영相瑛M1|상하相夏M1|상훈相勳M1|상빈相彬M1|상원相源M1|상규相奎M1|상찬相燦M1|상은相恩M1|상기相基M1|상일相逸M1|상재相才M1|상환相煥M1|상수相秀M1|상석相石M1|상선相善M1|상주相柱M1|상희相熙M1|명준明俊M1|명현明賢M1|명호明浩M1|명수明秀M1|명민明敏M1|명재明才M1|명진明珍M1|명성明成M1|명우明佑M1|명윤明潤M1|명하明夏M1|명빈明彬M1|명규明奎M1|명환明煥M1|명찬明燦M1|명한明翰M1|명석明石M1|명원明源M1|명인明仁M1|명일明逸M1|명상明相M1|명기明基M1|명철明哲M1|명은明恩M1|명희明熙M1|진우珍佑M1|진호珍浩M1|진현珍賢M1|진성珍成M1|진혁珍赫M1|진수珍秀M1|진민珍敏M1|진규珍奎M1|진원珍源M1|진하珍夏M1|진영珍瑛M1|진재珍才M1|진환珍煥M1|진홍珍洪M1|진한珍翰M1|진찬珍燦M1|진빈珍彬M1|진준珍俊M1|진석珍石M1|진철珍哲M1|진일珍逸M1|진기珍基M1|진상珍相M1|진은珍恩M1|진경珍慶M1|진명珍明M1|진희珍熙M1|진서珍瑞M1|호준浩俊M1|호현浩賢M1|호민浩敏M1|호연浩然M1|호진浩珍M1|호빈浩彬M1|호찬浩燦M1|호성浩成M1|호원浩源M1|호경浩慶M1|호림浩林M1|호환浩煥M1|호한浩翰M1|호규浩奎M1|호재浩才M1|호영浩瑛M1|호일浩逸M1|호기浩基M1|호상浩相M1|호윤浩潤M1|호하浩夏M1|호은浩恩M1|호석浩石M1|호철浩哲M1|호선浩善M1|호정浩貞M1|한서翰瑞M1|한이翰怡M1|한수翰秀M1|한진翰珍M1|한호翰浩M1|한성翰成M1|한주翰周M1|한준翰俊M1|한민翰敏M1|한빈翰彬M1|한희翰熙M1|한영翰瑛M1|한원翰源M1|한재翰才M1|한철翰哲M1|한석翰石M1|한환翰煥M1|한일翰逸M1|한슬翰瑟M1|윤호潤浩M1|윤성潤成M1|윤재潤才M1|윤우潤佑M1|윤찬潤燦M1|윤건潤建M1|윤석潤石M1|윤철潤哲M1|윤규潤奎M1|윤후潤厚M1|윤준潤俊M1|윤현潤賢M1|윤환潤煥M1|윤한潤翰M1|윤기潤基M1|윤일潤逸M1|윤도潤道M1|윤겸潤謙M1|윤원潤源M1|윤태潤泰M1|윤선潤善M1|윤희潤熙M1|윤경潤慶M1|상철相哲M1|대성大成M1|대현大賢M1|대호大浩M1|대윤大潤M1|대영大永M1|대규大奎M1|대원大源M1|대진大珍M1|대훈大勳M1|대환大煥M1|대준大俊M1|대민大敏M1|대수大秀M1|대하大夏M1|대안大安M1|대은大恩M1|대주大柱M1|대일大逸M1|대기大基M1|대재大才M1|대빈大彬M1|대석大石M1|세준世俊M1|세민世敏M1|세호世浩M1|세훈世勳M1|세성世成M1|세찬世燦M1|세한世翰M1|세환世煥M1|세규世奎M1|세림世琳M1|세운世運M1|세일世逸M1|세기世基M1|세혁世赫M1|세명世明M1|세종世宗M1|세형世亨M1";
+  var NAME_POOL = null;
+  function namePoolAll() {
+    if (NAME_POOL) return NAME_POOL;
+    var out = [];
+    NAME_POOL_RAW.split('|').forEach(function (s, idx) {
+      var nm = s.substr(0, 2), hj = s.substr(2, 2), g = s.charAt(4), tier = parseInt(s.charAt(5) || '1', 10);
+      var a = HANJA_DB[hj.charAt(0)], b = HANJA_DB[hj.charAt(1)];
+      if (!a || !b) return;
+      out.push({ nm: nm, hj: hj, g: g, tier: tier, idx: idx, el1: a[1], el2: b[1], s1: a[0], s2: b[0],
+        a: { h: hj.charAt(0), syl: nm.charAt(0), strokes: a[0], el: a[1], hun: hjHun(hj.charAt(0), nm.charAt(0)) },
+        b: { h: hj.charAt(1), syl: nm.charAt(1), strokes: b[0], el: b[1], hun: hjHun(hj.charAt(1), nm.charAt(1)) } });
+    });
+    NAME_POOL = out;
+    return out;
+  }
+  function namePoolFor(genderKey) {
+    return namePoolAll().filter(function (e) { return e.g === genderKey || e.g === 'N'; });
+  }
+  function surnameStrokeOf(chars, hjState) {
+    if (hjState.status === 'ok') return chars[0].strokes || 0;
+    var sur = HANJA_SUR[chars[0].ch] || '';
+    if (sur.length) { var info = HANJA_DB[sur.charAt(0)]; if (info) return info[0]; }
+    return 0;
+  }
+  function recScore(e, ctx) {
+    var hit = (ctx.lack[e.el1] ? 1 : 0) + (ctx.lack[e.el2] ? 1 : 0);
+    var gen = (ctx.gen[e.el1] ? 1 : 0) + (ctx.gen[e.el2] ? 1 : 0);
+    var strong = (ctx.strong[e.el1] ? 1 : 0) + (ctx.strong[e.el2] ? 1 : 0);
+    var pron = 0;
+    for (var i = 0; i < ctx.pEls.length; i++) pron += ctx.lack[ctx.pEls[i]] ? 1 : 0;
+    var sc = (e.tier === 1 ? 14 : e.tier === 2 ? 10 : 6) + hit * 12 + (hit === 2 ? 4 : 0) + gen * 2 - strong * 7 + pron * 2;
+    var suri = null;
+    if (ctx.sur) {
+      var won = e.s1 + e.s2, hyung = ctx.sur + e.s1, yi = ctx.sur + e.s2, jeong = ctx.sur + e.s1 + e.s2;
+      var arrs = [suriOf(won), suriOf(hyung), suriOf(yi), suriOf(jeong)];
+      var g = 0, m = 0, bd = 0;
+      arrs.forEach(function (x) { if (x[1] === '길') g++; else if (x[1] === '흉') bd++; else m++; });
+      sc += g * 3 + m * 1 - bd * 5;
+      var yang = [ctx.sur, e.s1, e.s2].filter(function (n) { return n % 2 === 1; }).length;
+      if (Math.abs(yang - (3 - yang)) <= 1) sc += 1;
+      suri = { won: won, hyung: hyung, i: yi, jeong: jeong, arrs: arrs, g: g, m: m, bd: bd };
+    }
+    return { e: e, sc: sc, hit: hit, gen: gen, suri: suri };
+  }
+  function recCovers(c, li) { return c.e.el1 === li || c.e.el2 === li; }
+  function recCombosOf(pool, ctx, givenExclude) {
+    var scored = [];
+    pool.forEach(function (e) {
+      if (givenExclude && e.nm === givenExclude) return;
+      scored.push(recScore(e, ctx));
+    });
+    scored.sort(function (x, y) {
+      return y.sc - x.sc || y.hit - x.hit || y.gen - x.gen || x.e.tier - y.e.tier || x.e.idx - y.e.idx;
+    });
+    var picked = [], usedNm = {};
+    function fill(minHit, uniqFirst, uniqSecond) {
+      var uf = {}, us = {};
+      picked.forEach(function (p) { usedNm[p.e.nm] = 1; uf[p.e.nm.charAt(0)] = 1; us[p.e.nm.charAt(1)] = 1; });
+      for (var k = 0; k < scored.length && picked.length < 6; k++) {
+        var c = scored[k];
+        if (c.hit < minHit || usedNm[c.e.nm]) continue;
+        if (uniqFirst && uf[c.e.nm.charAt(0)]) continue;
+        if (uniqSecond && us[c.e.nm.charAt(1)]) continue;
+        usedNm[c.e.nm] = 1; uf[c.e.nm.charAt(0)] = 1; us[c.e.nm.charAt(1)] = 1;
+        picked.push(c);
+      }
+    }
+    fill(1, true, true);
+    fill(1, true, false);
+    fill(1, false, false);
+    if (picked.length < 6) { fill(0, true, true); fill(0, true, false); fill(0, false, false); }
+    /* 부족 오행이 2개 이상이면, 뽑힌 6선이 모든 부족 오행을 최소 1번은 채우도록 보정 */
+    if (ctx.lacking.length >= 2 && picked.length >= 2) {
+      for (var li = 0; li < ctx.lacking.length; li++) {
+        var el = ctx.lacking[li];
+        var covered = picked.some(function (p) { return recCovers(p, el); });
+        if (covered) continue;
+        var alt = null;
+        for (var a = 0; a < scored.length; a++) {
+          if (scored[a].hit >= 1 && recCovers(scored[a], el) && !usedNm[scored[a].e.nm]) { alt = scored[a]; break; }
+        }
+        if (!alt) continue;
+        for (var r = picked.length - 1; r >= 0; r--) {
+          var removable = ctx.lacking.every(function (x) {
+            if (picked[r].e.el1 !== x && picked[r].e.el2 !== x) return true;
+            return picked.filter(function (p, pi) { return pi !== r && recCovers(p, x); }).length >= 1;
+          });
+          if (removable) {
+            usedNm[picked[r].e.nm] = 0;
+            picked[r] = alt; usedNm[alt.e.nm] = 1;
+            break;
+          }
+        }
+      }
+    }
+    return picked;
+  }
+  function geokHTML(label, period, formula, n) {
+    var info = suriOf(n);
+    return '<div class="suri-item"><div class="suri-head"><span>' + label + ' <span class="suri-sub">' + period + ' · ' + formula + '</span></span><span class="suri-num">' + n + '수 · ' + info[0] + ' <span class="' + geokClass(info[1]) + '">[' + info[1] + ']</span></span></div><div>' + info[2] + '.</div></div>';
+  }
+  function renderSuriDetail(chars, hjState) {
+    var notice = $('nmSuriNotice'), list = $('nmSuriList'), badge = $('nmSuriBadge'), sumEl = $('nmSuriSummary');
+    list.innerHTML = '';
+    if (hjState.status !== 'ok' || chars.length < 2) {
+      badge.textContent = '81수리';
+      sumEl.style.display = 'none';
+      notice.style.display = 'block';
+      if (hjState.status === 'notice') notice.innerHTML = '한자 입력을 확인해 주세요. 이름 글자 수에 맞게 성씨부터 한자를 모두 입력하시면 <strong>원·형·이·정 4격</strong>을 계산해 드려요. 아래 추천 한자 조합도 참고해 보세요.';
+      else if (chars.length < 2) notice.innerHTML = '성씨만 입력하셨어요. 이름 글자까지 입력하고 한자를 고르시면 <strong>원·형·이·정 4격</strong>을 풀어 드려요. 아래는 부족 오행을 채우는 한자 방향과 추천 이름 조합이에요.';
+      else notice.innerHTML = '한자 선택기에서 글자를 모두 고르거나 한자 칸에 입력하시면 <strong>원·형·이·정 4격</strong>을 계산해 드려요. 한자를 몰라도 아래에서 부족 오행을 채우는 한자 방향과 추천 이름 조합을 볼 수 있어요.';
+      return;
+    }
+    var st = chars.map(function (c) { return c.strokes; });
+    var s0 = st[0], given = st.slice(1), last = given[given.length - 1];
+    var geoks = [], extra = '';
+    if (given.length === 1) {
+      geoks.push(geokHTML('원격(元格)', '초년운', chars[1].hj + ' ' + given[0] + '획', given[0]));
+      geoks.push(geokHTML('형격(亨格)', '청년운', chars[0].hj + ' ' + s0 + ' + ' + chars[1].hj + ' ' + given[0], s0 + given[0]));
+      geoks.push(geokHTML('이격(利格)', '중년운', '성 ' + chars[0].hj + ' ' + s0 + '획', s0));
+      geoks.push(geokHTML('정격(貞格)', '말년·총운', chars[0].hj + chars[1].hj + ' 전체', s0 + given[0]));
+      extra = ' 외자 이름은 유파에 따라 원격에 +1(가상수)을 더하거나 이격을 성 획수+1로 보기도 해요.';
+    } else {
+      geoks.push(geokHTML('원격(元格)', '초년운', chars[1].hj + ' ' + given[0] + ' + ' + chars[chars.length - 1].hj + ' ' + last, given[0] + last));
+      geoks.push(geokHTML('형격(亨格)', '청년운', chars[0].hj + ' ' + s0 + ' + ' + chars[1].hj + ' ' + given[0], s0 + given[0]));
+      geoks.push(geokHTML('이격(利格)', '중년운', chars[0].hj + ' ' + s0 + ' + ' + chars[chars.length - 1].hj + ' ' + last, s0 + last));
+      geoks.push(geokHTML('정격(貞格)', '말년·총운', chars.map(function (c) { return c.hj; }).join('') + ' 전체', st.reduce(function (a, b) { return a + b; }, 0)));
+      if (given.length > 2) extra = ' 이름이 3글자 이상일 때는 첫 글자와 끝 글자를 기준으로 원격·이격을 봐요.';
+    }
+    var g = 0, m = 0, bd = 0;
+    geoks.forEach(function (h) { if (h.indexOf('[길]') >= 0) g++; else if (h.indexOf('[흉]') >= 0) bd++; else m++; });
+    badge.textContent = '4격 중 길 ' + g + '개';
+    notice.style.display = 'none';
+    sumEl.style.display = 'block';
+    var verdict = (g === 4) ? '네 격이 모두 길수예요 — 수리성명학 기준으로 균형이 좋은 이름이에요.' : (g === 3 ? '네 격 중 3개가 길수로, 전체 흐름이 무난하게 좋은 이름이에요.' : (g === 2 ? '길수가 절반이에요. 아쉬운 격은 아래 추천 조합도 참고해 보세요.' : (g + m >= 3 ? '길수는 적지만 길흉 갈림 수가 많아 유파에 따라 해석이 갈려요. 아래 추천 조합도 참고해 보세요.' : '아쉬운 수가 많아요. 한자 한 글자만 바꿔도 네 격이 함께 움직이니 아래 추천 조합을 참고해 보세요.')));
+    sumEl.innerHTML = '한자 ' + chars.map(function (c) { return c.hj + '(' + c.strokes + '획)'; }).join(' · ') + ' 기준 4격 결과예요. <strong>길 ' + g + '개 · 길흉 갈림 ' + m + '개 · 흉 ' + bd + '개</strong> — ' + verdict + extra;
+    list.innerHTML = geoks.join('');
+  }
+  function renderRec(chars, lackingIdx, strongIdx, hjState) {
+    var sSt = surnameStrokeOf(chars, hjState);
+    var gEl = $('nmGender');
+    var genderKey = (gEl && gEl.value === 'male') ? 'M' : 'F';
+    var genderWord = genderKey === 'M' ? '남성' : '여성';
+    var pool = namePoolFor(genderKey);
+    var lackShort = lackingIdx.map(function (i) { return SHORT[i]; }).join('·');
+    $('nmRecBadge').textContent = lackShort + ' 보완';
+    var lacks = lackingIdx.map(function (i) { return EL_NAME[i]; }).join(', ');
+    var sTxt = '<strong>' + chars.map(function (c) { return c.ch; }).join('') + '</strong>의 사주에서 부족한 기운은 <strong>' + lacks + '</strong>이에요. 이름 글자의 자원오행으로 이 기운을 채우는 방향이 좋아요.';
+    if (strongIdx && strongIdx.length) sTxt += ' 이미 강한 ' + strongIdx.map(function (i) { return EL_NAME[i]; }).join(', ') + ' 기운은 이름에서 더 보태지 않아요.';
+    sTxt += ' 아래 추천 이름은 <strong>' + genderWord + '</strong> 기준으로, 실제로 자연스럽게 쓰는 이름 중 부족 오행·발음오행·4격 81수리를 함께 본 6선이에요.';
+    $('nmRecSummary').innerHTML = sTxt;
+    var fmt = function (c) { return '<span class="rec-char"><b>' + c.h + '</b> ' + c.syl + ' · ' + c.strokes + '획' + (c.hun ? ' · ' + escHtml(c.hun) : '') + '</span>'; };
+    /* 부족 오행 보완 한자 방향 — 실제 이름 풀에 쓰인 한자에서 고름 */
+    var seenH = {}, charPool = [];
+    pool.forEach(function (e) {
+      [e.a, e.b].forEach(function (c) { if (!seenH[c.h]) { seenH[c.h] = 1; charPool.push(c); } });
+    });
+    var DIR = [
+      '목(木) 부수(木·艹·竹) 한자와, 목을 낳아 주는 수(水) 계열을 함께 두면 좋아요.',
+      '화(火) 부수(火·日·心) 한자와, 화를 낳아 주는 목(木) 계열을 함께 두면 좋아요.',
+      '토(土) 부수(土·山) 한자와, 토를 낳아 주는 화(火) 계열을 함께 두면 좋아요.',
+      '금(金) 부수(金·玉·刀·貝) 한자와, 금을 낳아 주는 토(土) 계열을 함께 두면 좋아요.',
+      '수(水) 부수(水·雨·冫) 한자와, 수를 낳아 주는 금(金) 계열을 함께 두면 좋아요.'
+    ];
+    var dirHtml = '';
+    lackingIdx.forEach(function (i) {
+      var exactChars = charPool.filter(function (c) { return c.el === i; }).sort(function (x, y) { return x.strokes - y.strokes; }).slice(0, lackingIdx.length > 2 ? 4 : 5);
+      var genChars = charPool.filter(function (c) { return c.el === EL_GEN[i]; }).sort(function (x, y) { return x.strokes - y.strokes; }).slice(0, lackingIdx.length > 2 ? 2 : 3);
+      dirHtml += '<div class="rec-group"><div class="rec-title">' + EL_NAME[i] + ' 기운을 채우는 한자</div><div class="rec-chars">' + (exactChars.length ? exactChars.map(fmt).join('') : '<span class="rec-char">해당 한자 없음</span>') + '</div>';
+      var JOSA = ['을', '를', '를', '을', '를'];
+      if (genChars.length) dirHtml += '<div class="rec-title" style="margin-top:9px;font-size:12px;">' + EL_NAME[i] + JOSA[i] + ' 낳아 주는 ' + EL_NAME[EL_GEN[i]] + ' 기운 한자</div><div class="rec-chars">' + genChars.map(fmt).join('') + '</div>';
+      dirHtml += '<div class="rec-dir">방향 — ' + DIR[i] + '</div></div>';
+    });
+    $('nmRecDir').innerHTML = dirHtml;
+    var lackMap = {}, genMap = {}, strongMap = {};
+    lackingIdx.forEach(function (i) { lackMap[i] = 1; genMap[EL_GEN[i]] = 1; });
+    (strongIdx || []).forEach(function (i) { if (!lackMap[i]) strongMap[i] = 1; });
+    var pEls = chars.slice(1).map(function (c) { return c.el; });
+    var givenExclude = chars.length >= 3 ? chars.slice(1).map(function (c) { return c.ch; }).join('') : '';
+    var combos = recCombosOf(pool, { lack: lackMap, gen: genMap, strong: strongMap, pEls: pEls, sur: sSt, lacking: lackingIdx }, givenExclude);
+    var surName = HANJA_SUR[chars[0].ch] || '';
+    var surHj = (hjState.status === 'ok' && chars[0].hj) ? chars[0].hj : (surName ? surName.charAt(0) : '');
+    var head = '추천 이름 조합 ' + combos.length + '선 <span class="suri-sub">— ' + (surHj ? surHj + ' ' : '') + (sSt ? sSt + '획 성씨 기준 4격 확인 · ' : '') + genderWord + ' 이름 기준</span>';
+    $('nmRecCombos').innerHTML = '<div class="rec-title">' + head + '</div>' + combos.map(function (cb) {
+      var e = cb.e;
+      var nm = e.nm, hj = e.hj;
+      var els = SHORT[e.el1] + '·' + SHORT[e.el2];
+      var meta = e.a.h + '(' + (e.a.hun ? e.a.hun + ' ' : '') + e.a.syl + ') · ' + e.b.h + '(' + (e.b.hun ? e.b.hun + ' ' : '') + e.b.syl + ') · 자원오행 ' + els;
+      var suriHtml = '';
+      if (cb.suri) {
+        suriHtml = '<div class="rc-suri">원격 ' + cb.suri.won + '(' + cb.suri.arrs[0][1] + ') · 형격 ' + cb.suri.hyung + '(' + cb.suri.arrs[1][1] + ') · 이격 ' + cb.suri.i + '(' + cb.suri.arrs[2][1] + ') · 정격 ' + cb.suri.jeong + '(' + cb.suri.arrs[3][1] + ') — <b>4격 중 길 ' + cb.suri.g + '개</b>' + (cb.suri.m ? ' · 길흉 갈림 ' + cb.suri.m + '개' : '') + '</div>';
+      } else {
+        suriHtml = '<div class="rc-suri">성씨 한자의 원획을 알 수 없어 4격은 성씨 한자를 고르면 함께 계산돼요.</div>';
+      }
+      return '<div class="rec-combo"><div class="rc-name">' + nm + ' <span>' + hj + '</span></div><div class="rc-meta">' + meta + '</div>' + suriHtml + '</div>';
+    }).join('');
+  }
+
+  /* 한자 내장 사전 — 글자: [원획수, 자원오행(0목·1화·2토·3금·4수), 짧은 훈]
+     원획수: 강희자전 부수 원획 기준(대법원 인명용 한자·Unihan 기반), 자원오행: 부수 기준 통설
+     훈: libhangul 한자 훈(인명용 한자표) 중 짧은 훈 */
+  var HANJA_DB = {"一":[1,0,"한"],"丁":[2,0,"장정"],"丈":[3,0,"어른"],"上":[3,0,"위"],"下":[3,0,"아래"],"且":[5,0,"또"],"世":[5,0,"세상"],"丸":[3,0,"알"],"丹":[4,0,"붉을"],"主":[5,0,"주인"],"之":[4,3,"갈"],"乎":[5,3,"인가"],"乘":[10,3,"오를"],"乳":[8,0,"젖"],"乾":[11,0,"하늘"],"予":[4,3,"자기"],"事":[8,3,"일"],"二":[2,0,"두"],"于":[3,0,"갈"],"云":[4,0,"이를"],"互":[4,0,"서로"],"五":[4,0,"다섯"],"井":[4,0,"우물"],"亞":[8,0,"버금"],"亥":[6,1,"둘째 지지"],"亨":[7,1,"형통할"],"享":[8,1,"드릴"],"京":[8,1,"서울"],"亭":[9,1,"정자"],"人":[2,1,"사람"],"仁":[4,1,"어질"],"仕":[5,1,"벼슬할"],"仙":[5,1,"신선"],"代":[5,1,"대신할"],"以":[5,1,"써"],"件":[6,1,"조건"],"任":[6,1,"맡길"],"企":[6,1,"꾀할"],"伊":[6,1,"저"],"伏":[6,1,"엎드릴"],"伯":[7,1,"맏"],"似":[6,1,"같을"],"伽":[7,1,"절"],"但":[7,1,"다만"],"位":[7,1,"벼슬"],"住":[7,1,"살"],"佑":[7,1,"도울"],"何":[7,1,"어찌"],"余":[7,1,"자기"],"佳":[8,1,"아름다울"],"使":[8,1,"하여금"],"侍":[8,1,"모실"],"侑":[8,1,"도울"],"依":[8,1,"의지할"],"侯":[9,1,"과녁"],"俊":[9,1,"준걸"],"保":[9,1,"지킬"],"俞":[9,1,"대답할"],"修":[10,1,"닦을"],"倉":[10,1,"곳집"],"倒":[10,1,"넘어질"],"候":[10,1,"물을"],"借":[10,1,"빌"],"値":[10,1,"값"],"假":[11,1,"거짓"],"偉":[11,1,"클"],"停":[11,1,"머무를"],"健":[10,1,"굳셀"],"偶":[11,1,"짝지울"],"傲":[12,1,"업신여길"],"債":[13,1,"빚"],"傷":[13,1,"상처"],"傾":[13,1,"기울"],"僅":[13,1,"겨우"],"像":[13,1,"형상"],"僞":[14,1,"거짓"],"僧":[14,1,"중"],"價":[15,1,"값"],"儀":[15,1,"꼴"],"儒":[16,1,"선비"],"償":[17,1,"갚을"],"優":[17,1,"넉넉할"],"允":[4,0,"맏"],"元":[4,0,"으뜸"],"兄":[5,0,"맏이"],"充":[6,0,"가득찰"],"兆":[6,0,"조짐"],"先":[6,0,"먼저"],"兒":[8,0,"아이"],"全":[6,0,"온전할"],"兪":[9,0,"그럴"],"兮":[4,3,"어조사"],"其":[8,3,"그"],"具":[8,3,"갖출"],"再":[6,2,"두 번"],"冥":[10,4,"어두울"],"冬":[5,4,"겨울"],"凍":[10,4,"얼"],"凱":[12,4,"이긴 풍류"],"刀":[2,3,"칼"],"刑":[6,3,"형벌"],"初":[8,3,"처음"],"別":[7,3,"나눌"],"利":[7,3,"날카로울"],"到":[8,3,"이를"],"制":[8,3,"억제할"],"創":[12,3,"비롯할"],"劉":[15,3,"죽일"],"加":[5,2,"더할"],"助":[7,2,"도울"],"勇":[9,2,"날랠"],"動":[11,2,"움직일"],"勝":[12,2,"이길"],"勞":[12,2,"일할"],"勢":[13,2,"권세"],"勤":[13,2,"부지런할"],"勳":[16,2,"공"],"勵":[17,2,"힘쓸"],"化":[4,3,"될"],"千":[3,4,"일천"],"午":[4,4,"낮"],"卓":[8,4,"높을"],"南":[9,4,"남녘"],"卜":[2,1,"점"],"卞":[4,1,"조급할"],"印":[6,1,"도장"],"危":[6,1,"위태할"],"卿":[10,1,"벼슬"],"厚":[9,4,"두터울"],"原":[10,4,"근본"],"又":[2,4,"또"],"友":[4,4,"벗"],"叔":[8,4,"아재비"],"受":[8,4,"이을"],"叡":[16,4,"밝을"],"只":[5,4,"다만"],"叫":[5,4,"부를"],"召":[5,4,"부를"],"可":[5,4,"옳을"],"史":[5,4,"역사"],"右":[5,4,"오른쪽"],"司":[5,4,"맡을"],"吉":[6,4,"길할"],"同":[6,4,"같을"],"名":[6,4,"이름"],"吏":[6,4,"벼슬아치"],"向":[6,4,"향할"],"吳":[7,4,"오나라"],"吾":[7,4,"자기"],"呂":[7,4,"음률"],"周":[8,4,"두루"],"味":[8,4,"맛"],"呼":[8,4,"부를"],"命":[8,4,"목숨"],"和":[8,4,"화할"],"咸":[9,4,"모두"],"哉":[9,4,"비로소"],"員":[10,4,"관원"],"哲":[10,4,"밝을"],"唯":[11,4,"오직"],"唱":[11,4,"노래"],"商":[11,4,"헤아릴"],"問":[11,4,"물을"],"善":[12,4,"착할"],"喜":[12,4,"기뻐할"],"喪":[12,4,"죽을"],"單":[12,4,"홀로"],"嗚":[13,4,"탄식할"],"嘉":[14,4,"아름다울"],"嘗":[14,4,"맛볼"],"器":[16,4,"그릇"],"嚴":[20,4,"굳셀"],"囚":[5,4,"가둘"],"四":[5,4,"넉"],"回":[6,4,"돌"],"因":[6,4,"인할"],"圍":[12,4,"둘레"],"園":[13,4,"동산"],"圓":[13,4,"둥글"],"圖":[14,4,"그림"],"團":[14,4,"둥글"],"在":[6,2,"있을"],"圭":[6,2,"서옥"],"地":[6,2,"땅"],"址":[7,2,"터"],"垂":[8,2,"드리울"],"型":[9,2,"거푸집"],"垠":[9,2,"언덕"],"垣":[9,2,"낮은 담"],"城":[9,2,"보루"],"埰":[11,2,"영지"],"基":[11,2,"터"],"堤":[12,2,"둑"],"報":[12,2,"갚을"],"場":[12,2,"마당"],"塗":[13,2,"바를"],"境":[14,2,"지경"],"墻":[16,2,"牆과 同字"],"壇":[16,2,"제터"],"壤":[20,2,"흙"],"士":[3,0,"선비"],"壬":[4,0,"아홉째천간"],"壯":[7,0,"씩씩할"],"壽":[14,0,"목숨"],"夏":[10,2,"여름"],"多":[6,4,"많을"],"大":[3,0,"클"],"天":[4,0,"하늘"],"太":[4,0,"클"],"夫":[4,0,"지아비"],"夷":[6,0,"동쪽 오랑캐"],"奇":[8,0,"기이할"],"奉":[8,0,"받들"],"奎":[9,0,"별"],"奏":[9,0,"아뢸"],"奚":[10,0,"어찌"],"奬":[14,0,"도울"],"好":[6,2,"좋을"],"如":[6,2,"같을"],"妍":[7,2,"고울"],"姃":[8,2,"계집단정할"],"始":[8,2,"비로소"],"姓":[8,2,"일가"],"委":[8,2,"맡길"],"姜":[9,2,"강할"],"姻":[9,2,"혼인"],"威":[9,2,"위엄"],"娛":[10,2,"즐거울"],"娜":[9,2,"아리따울"],"娟":[10,2,"어여쁠"],"娥":[10,2,"예쁠"],"婷":[12,2,"아리따울"],"媚":[12,2,"아첨할"],"媛":[12,2,"여자"],"嬉":[15,2,"즐길"],"孔":[4,4,"구멍"],"孝":[7,4,"효도"],"孟":[8,4,"맏"],"孤":[8,4,"외로울"],"孫":[10,4,"손자"],"孰":[11,4,"누구"],"宅":[6,0,"집"],"宇":[6,0,"집"],"守":[6,0,"지킬"],"安":[6,0,"편안할"],"宋":[7,0,"송나라"],"宗":[8,0,"마루"],"宙":[8,0,"집"],"定":[8,0,"정할"],"宜":[8,0,"옳을"],"宣":[9,0,"베풀"],"宥":[9,0,"너그러울"],"宮":[10,0,"궁궐"],"宰":[10,0,"주관할"],"害":[10,0,"해할"],"宴":[10,0,"잔치할"],"家":[10,0,"집"],"容":[10,0,"얼굴"],"宿":[11,0,"잘"],"寄":[11,0,"부칠"],"寅":[11,0,"세째지지"],"寒":[12,0,"찰"],"審":[15,0,"살필"],"寫":[15,0,"베낄"],"寶":[20,0,"보배"],"寺":[6,2,"절"],"封":[9,2,"봉할"],"射":[10,2,"궁술"],"將":[11,2,"장차"],"尋":[12,2,"찾을"],"對":[14,2,"마주볼"],"導":[15,2,"이끌"],"小":[3,4,"작을"],"少":[4,4,"적을"],"尙":[8,4,"오히려"],"尤":[4,2,"가장"],"尹":[4,3,"다스릴"],"尾":[7,4,"꼬리"],"履":[15,4,"신"],"山":[3,2,"뫼"],"岱":[8,2,"태산"],"岷":[8,2,"산이름"],"岸":[8,2,"물가 언덕"],"峨":[10,2,"산 높을"],"峯":[10,2,"봉우리"],"峰":[10,2,"峯과 同字"],"島":[10,2,"섬"],"峻":[10,2,"높을"],"崔":[11,2,"산 우뚝할"],"嵐":[12,2,"남기"],"川":[3,4,"내"],"州":[6,4,"고을"],"巡":[10,2,"돌"],"差":[10,1,"어긋날"],"己":[3,2,"자기"],"已":[3,2,"이미"],"巳":[3,2,"여섯째 지지"],"市":[5,0,"저자"],"希":[7,0,"바랄"],"帝":[9,0,"임금"],"帥":[9,0,"주장할"],"師":[10,0,"스승"],"帳":[11,0,"휘장 장막"],"帶":[11,0,"띠"],"常":[11,0,"항상"],"幼":[5,4,"어릴"],"幽":[9,4,"숨을"],"幾":[12,4,"기미"],"床":[7,0,"牀의 俗字"],"序":[7,0,"차례"],"庚":[8,0,"일곱째 천간"],"度":[9,0,"법도"],"庭":[10,0,"뜰"],"庶":[11,0,"여러"],"庸":[11,0,"쓸"],"庾":[12,0,"노적"],"廉":[13,0,"청렴할"],"廳":[25,0,"관청"],"延":[8,0,"미칠"],"廷":[7,0,"조정"],"建":[9,0,"세울"],"弓":[3,1,"활"],"弔":[4,1,"위문할"],"引":[4,1,"끌"],"弟":[7,1,"아우"],"弦":[8,1,"시위"],"張":[11,1,"베풀"],"形":[7,1,"모양"],"彩":[11,1,"무늬"],"彬":[11,1,"빛날"],"彰":[14,1,"밝을"],"影":[15,1,"그림자"],"征":[8,1,"칠"],"待":[9,1,"기다릴"],"後":[9,1,"뒤"],"徐":[10,1,"천천할"],"徑":[10,1,"지름길"],"徒":[10,1,"무리"],"從":[11,1,"좇을"],"復":[12,1,"돌아올"],"循":[12,1,"좇을"],"微":[13,1,"작을"],"徹":[15,1,"통할"],"徽":[17,1,"아름다울"],"心":[4,1,"마음"],"忌":[7,1,"꺼릴"],"忍":[7,1,"참을"],"志":[7,1,"뜻"],"忠":[8,1,"충성"],"思":[9,1,"생각할"],"怠":[9,1,"게으를"],"怡":[9,1,"기쁠"],"性":[9,1,"성품"],"怨":[9,1,"원망할"],"恕":[10,1,"용서할"],"恥":[10,1,"부끄럼"],"恨":[10,1,"한탄할"],"恩":[10,1,"은혜"],"悔":[11,1,"뉘우칠"],"悟":[11,1,"깨우칠"],"悠":[11,1,"멀"],"患":[11,1,"근심"],"情":[12,1,"뜻"],"惟":[12,1,"꾀할"],"惠":[12,1,"은혜"],"想":[13,1,"생각할"],"愁":[13,1,"근심"],"愈":[13,1,"나을"],"愉":[13,1,"기뻐할"],"意":[13,1,"뜻"],"愚":[13,1,"어리석을"],"慇":[14,1,"은근할"],"態":[14,1,"모양"],"慢":[15,1,"게으를"],"慧":[15,1,"슬기로울"],"慮":[15,1,"생각할"],"慰":[15,1,"위로할"],"慶":[15,1,"경사"],"憂":[15,1,"근심"],"憫":[16,1,"불쌍히 여길"],"懷":[20,1,"품을"],"懸":[20,1,"매달"],"成":[7,3,"이룰"],"我":[7,3,"자기"],"戲":[17,3,"탄식할"],"戶":[4,0,"지게"],"所":[8,0,"바"],"手":[4,0,"손"],"才":[4,0,"재주"],"承":[8,0,"받들"],"技":[8,0,"재주"],"抄":[8,0,"베낄"],"抒":[8,0,"풀"],"拓":[9,0,"주울"],"招":[9,0,"부를"],"持":[10,0,"가질"],"指":[10,0,"손가락"],"挑":[10,0,"돋을"],"振":[11,0,"떨칠"],"捨":[12,0,"버릴"],"掃":[12,0,"쓸"],"授":[12,0,"줄"],"掌":[12,0,"손바닥"],"採":[12,0,"캘"],"提":[13,0,"끌"],"揚":[13,0,"드높일"],"換":[13,0,"바꿀"],"揮":[13,0,"휘두를"],"援":[13,0,"당길"],"搜":[13,0,"찾을"],"擇":[17,0,"가릴"],"操":[17,0,"잡을"],"擔":[17,0,"질"],"攬":[25,0,"잡을"],"支":[4,2,"가를"],"收":[6,3,"모을"],"政":[9,3,"정사"],"效":[10,3,"본받을"],"敍":[11,3,"차례"],"敏":[11,3,"민첩할"],"散":[12,3,"흩을"],"敬":[13,3,"공경할"],"整":[16,3,"가지런할"],"數":[15,3,"헤아릴"],"文":[4,0,"무늬"],"斌":[12,0,"빛날"],"斗":[4,1,"말"],"斜":[11,1,"비낄"],"斤":[4,3,"근"],"斯":[12,3,"이"],"斷":[18,3,"끊을"],"方":[4,2,"모"],"施":[9,2,"베풀"],"旅":[10,2,"군사"],"旋":[11,2,"돌"],"旗":[14,2,"기"],"旣":[11,4,"이미"],"日":[4,1,"날"],"旦":[5,1,"밝을"],"旨":[6,1,"맛있을"],"早":[6,1,"새벽"],"旬":[6,1,"열흘"],"旱":[7,1,"가물"],"旻":[8,1,"하늘"],"昀":[8,1,"햇빛"],"昇":[8,1,"해 돋을"],"昊":[8,1,"하늘"],"昌":[8,1,"창성할"],"明":[8,1,"밝을"],"星":[9,1,"별"],"映":[9,1,"비칠"],"春":[9,1,"봄"],"昭":[9,1,"소명할"],"是":[9,1,"이"],"時":[10,1,"때"],"晉":[10,1,"進과 同字"],"晏":[10,1,"늦을"],"晙":[11,1,"밝을"],"晚":[11,1,"늦을"],"晝":[11,1,"낮"],"晟":[11,1,"밝을"],"普":[12,1,"널리"],"景":[12,1,"별"],"晴":[12,1,"갤"],"晶":[12,1,"맑을"],"智":[12,1,"슬기"],"暇":[13,1,"겨를"],"暑":[13,1,"더울"],"暢":[14,1,"펼"],"曉":[16,1,"새벽"],"書":[10,1,"쓸"],"曹":[11,1,"무리"],"曺":[10,1,"성"],"會":[13,1,"모일"],"月":[4,4,"달"],"有":[6,4,"있을"],"服":[8,4,"옷"],"朝":[12,4,"아침"],"期":[12,4,"기약할"],"未":[5,0,"아닐"],"朱":[6,0,"붉을"],"朴":[6,0,"나무껍질"],"李":[7,0,"오얏"],"材":[7,0,"재목"],"杜":[7,0,"막을"],"東":[8,0,"동녘"],"林":[8,0,"수풀"],"枝":[8,0,"가지"],"架":[9,0,"시렁"],"柏":[9,0,"나무 이름"],"染":[9,0,"꼭두서니"],"柔":[9,0,"부드러울"],"柱":[9,0,"기둥"],"柳":[9,0,"버들"],"査":[9,0,"사실할"],"校":[10,0,"학교"],"株":[10,0,"그루"],"根":[10,0,"뿌리"],"栽":[10,0,"심을"],"桃":[10,0,"복숭아 나무"],"案":[10,0,"책상"],"桐":[10,0,"오동나무"],"桑":[10,0,"뽕나무"],"桓":[10,0,"푯말"],"梁":[11,0,"푸조나무"],"梓":[11,0,"가래나무"],"條":[11,0,"가지"],"梨":[11,0,"태나무"],"棄":[12,0,"버릴"],"棟":[12,0,"용마루"],"椿":[13,0,"참죽나무"],"楊":[13,0,"갯버들"],"楚":[13,0,"회초리"],"楨":[13,0,"마구리대"],"楷":[13,0,"해나무"],"榮":[14,0,"영화로울"],"槿":[15,0,"무궁화"],"樣":[15,0,"모양"],"樹":[16,0,"나무"],"機":[16,0,"틀"],"檀":[17,0,"향나무"],"權":[21,0,"권세"],"次":[6,1,"버금"],"欺":[12,1,"속일"],"歌":[14,1,"노래"],"歡":[22,1,"기뻐할"],"止":[4,2,"발"],"正":[5,2,"바를"],"此":[6,2,"이"],"步":[7,2,"걸을"],"歲":[13,2,"해"],"死":[6,4,"죽을"],"殆":[9,4,"위태할"],"殉":[10,4,"따라 죽을"],"殊":[10,4,"죽을"],"段":[9,3,"층계"],"殷":[10,3,"많을"],"毅":[15,3,"굳셀"],"毫":[11,1,"가는 털"],"民":[5,1,"백성"],"氣":[10,4,"기운"],"水":[4,4,"물"],"永":[5,4,"길"],"汗":[7,4,"땀"],"汚":[7,4,"더러울"],"汝":[7,4,"물 이름"],"池":[7,4,"못"],"汶":[8,4,"내 이름"],"沈":[8,4,"가라앉을"],"沙":[8,4,"모래"],"河":[9,4,"물"],"油":[9,4,"기름"],"治":[9,4,"다스릴"],"沿":[9,4,"따라 내려갈"],"泉":[9,4,"샘"],"注":[9,4,"물댈"],"泫":[9,4,"물 깊을"],"泰":[10,4,"클"],"泳":[9,4,"헤엄칠"],"洋":[10,4,"큰 바다"],"洗":[10,4,"조촐할"],"洙":[10,4,"물가"],"洞":[10,4,"마을"],"津":[10,4,"나루"],"洪":[10,4,"큰물"],"洲":[10,4,"섬"],"洹":[10,4,"흐를"],"浚":[11,4,"깊을"],"浩":[11,4,"클"],"海":[11,4,"바다"],"消":[11,4,"다할"],"涓":[11,4,"떨어질"],"淑":[12,4,"맑을"],"淡":[12,4,"물모양"],"淨":[12,4,"맑을"],"深":[12,4,"깊을"],"淳":[12,4,"맑을"],"淸":[12,4,"맑을"],"淺":[12,4,"얕을"],"清":[12,4,"맑을"],"渡":[13,4,"건널"],"湖":[13,4,"호수"],"源":[14,4,"근원"],"準":[14,4,"수준기"],"溫":[14,4,"따뜻할"],"滿":[15,4,"찰"],"演":[15,4,"펼칠"],"漢":[15,4,"한수"],"漫":[15,4,"질펀할"],"潔":[16,4,"맑을"],"潘":[16,4,"뜨물"],"潤":[16,4,"윤택할"],"潭":[16,4,"깊을"],"潮":[16,4,"조수"],"潾":[16,4,"맑을"],"澤":[17,4,"못"],"濟":[18,4,"나루"],"濫":[18,4,"퍼질"],"濬":[18,4,"칠"],"濱":[18,4,"물가"],"瀚":[20,4,"넓고 큰"],"火":[4,1,"불"],"災":[7,1,"재앙"],"炎":[8,1,"불꽃"],"炫":[9,1,"밝을"],"炯":[9,1,"빛날"],"烏":[10,1,"까마귀"],"然":[12,1,"불사를"],"煇":[13,1,"빛날"],"煙":[13,1,"연기"],"煥":[13,1,"불꽃"],"照":[13,1,"비출"],"熙":[14,1,"빛날"],"熟":[15,1,"익힐"],"熹":[16,1,"성할"],"燃":[16,1,"불사를"],"燒":[16,1,"불 붙을"],"燕":[16,1,"제비"],"營":[17,1,"지을"],"燥":[17,1,"마를"],"燦":[17,1,"빛날"],"爀":[18,1,"불빛"],"爐":[20,1,"화로"],"爲":[12,3,"할"],"片":[4,0,"조각"],"牙":[4,3,"어금니"],"牛":[4,2,"소"],"牟":[6,2,"우는 소리"],"狀":[8,2,"형상"],"猶":[13,2,"어미 원숭이"],"獎":[15,2,"권면할"],"獨":[17,2,"홀로"],"獸":[19,2,"짐승"],"玄":[5,3,"검을"],"率":[11,3,"헤아릴"],"玉":[5,3,"구슬"],"王":[4,3,"임금"],"玟":[9,3,"옥돌"],"玧":[9,3,"귀막이 구슬"],"玹":[10,3,"옥돌"],"珉":[10,3,"아름다운돌"],"珍":[10,3,"보배"],"珠":[11,3,"구슬"],"珪":[11,3,"圭와 同字"],"現":[12,3,"나타날"],"理":[12,3,"다스릴"],"琪":[13,3,"옥"],"琰":[13,3,"아름다운 옥"],"琳":[13,3,"아름다운 옥"],"琴":[13,3,"거문고"],"瑀":[14,3,"옥돌"],"瑛":[14,3,"옥빛"],"瑜":[14,3,"아름다운 옥"],"瑞":[14,3,"상서"],"瑟":[14,3,"비파"],"璃":[16,3,"유리"],"璘":[17,3,"옥빛"],"璡":[17,3,"옥돌"],"璨":[18,3,"빛날"],"環":[18,3,"고리"],"璱":[18,3,"푸른 구슬"],"甚":[9,2,"심할"],"産":[11,0,"낳을"],"用":[5,4,"쓸"],"甫":[7,4,"클"],"由":[5,0,"말미암을"],"申":[5,0,"펼"],"畫":[12,0,"그림"],"異":[11,0,"다를"],"畿":[15,0,"경기"],"疏":[12,2,"뚫릴"],"疑":[14,2,"의심할"],"白":[5,3,"흰"],"百":[6,3,"일백"],"皇":[9,3,"임금"],"皓":[12,3,"흴"],"盈":[9,3,"가득할"],"盛":[12,3,"담을"],"盜":[12,3,"도둑"],"盡":[14,3,"다할"],"盧":[16,3,"밥그릇"],"相":[9,0,"서로"],"省":[9,0,"살필"],"眉":[9,0,"눈썹"],"眞":[10,0,"참"],"眼":[11,0,"눈"],"睡":[13,0,"졸음"],"睿":[14,0,"슬기로울"],"瞬":[17,0,"눈 깜작일"],"矢":[5,3,"살"],"矣":[7,3,"말 그칠"],"知":[8,3,"알"],"短":[12,3,"짧을"],"石":[5,3,"돌"],"硏":[11,3,"연마할"],"硬":[12,3,"굳을"],"硯":[12,3,"벼루"],"礎":[18,3,"주춧돌"],"示":[5,0,"보일"],"社":[8,0,"토지의 신"],"祀":[8,0,"제사"],"祈":[9,0,"빌"],"祉":[9,0,"복"],"祐":[10,0,"도울"],"祖":[10,0,"조상"],"祥":[11,0,"상서로울"],"祭":[11,0,"제사"],"祺":[13,0,"복"],"禍":[14,0,"재화"],"禎":[14,0,"상서로울"],"福":[14,0,"복"],"禧":[17,0,"복"],"禪":[17,0,"봉선"],"禹":[9,0,"하우씨"],"禾":[5,0,"벼"],"秀":[7,0,"빼어날"],"私":[7,0,"사사"],"秋":[9,0,"가을"],"秒":[9,0,"시간 단위"],"租":[10,0,"구실"],"秦":[10,0,"벼 이름"],"移":[11,0,"옮길"],"稀":[12,0,"드물"],"稅":[12,0,"구실"],"程":[12,0,"법"],"種":[14,0,"씨"],"稻":[15,0,"벼"],"穎":[16,0,"이삭"],"空":[8,4,"빌"],"窓":[11,4,"창"],"窮":[15,4,"다할"],"竟":[11,3,"다할"],"章":[11,3,"문채"],"竣":[12,3,"마칠"],"童":[12,3,"아이"],"端":[14,3,"끝"],"競":[20,3,"겨룰"],"笑":[10,0,"웃음"],"第":[11,0,"집"],"算":[14,0,"셀"],"米":[6,0,"쌀"],"粧":[12,0,"단장할"],"精":[14,0,"정교할"],"糾":[8,0,"삼합노"],"紀":[9,0,"벼리"],"純":[10,0,"실"],"紙":[10,0,"종이"],"素":[10,0,"흴"],"細":[11,0,"가늘"],"紹":[11,0,"이을"],"終":[11,0,"끝낼"],"絃":[11,0,"줄풍류"],"組":[11,0,"끈"],"絢":[12,0,"채색무늬"],"絲":[12,0,"실"],"經":[13,0,"날"],"維":[14,0,"벼리"],"綵":[14,0,"비단"],"緖":[15,0,"실마리"],"線":[15,0,"실"],"緣":[15,0,"인연"],"緯":[15,0,"씨줄"],"縉":[16,0,"搢과 同字"],"縣":[16,0,"매달릴"],"縱":[17,0,"늘어질"],"置":[14,0,"베풀"],"署":[14,0,"관청"],"羅":[20,0,"새그물"],"羊":[6,2,"양"],"美":[9,2,"아름다울"],"義":[13,2,"옳을"],"羽":[6,1,"깃"],"翔":[12,1,"빙빙돌아날"],"翰":[16,1,"날개"],"老":[6,2,"늙은이"],"而":[6,4,"어조사"],"耕":[10,0,"밭갈"],"耘":[10,0,"길 맬"],"耳":[6,1,"귀"],"聖":[13,1,"성인"],"聞":[14,1,"들을"],"聲":[17,1,"소리"],"聽":[22,1,"들을"],"肅":[12,1,"공손할"],"肖":[9,4,"닮을"],"胃":[11,4,"밥통"],"胡":[11,4,"턱밑살"],"胤":[11,4,"맏아들"],"脣":[13,4,"입술"],"腸":[15,4,"창자"],"腹":[15,4,"배"],"臟":[24,4,"오장"],"臨":[17,1,"임할"],"至":[6,2,"이를"],"致":[9,2,"이를"],"臺":[14,2,"능"],"與":[14,2,"너울너울할"],"舌":[6,1,"혀"],"舍":[8,1,"집"],"舒":[12,1,"펼"],"舟":[6,0,"배"],"船":[11,0,"배"],"良":[7,2,"좋을"],"芝":[10,0,"지초"],"芮":[10,0,"뾰족뾰족할"],"花":[10,0,"꽃"],"芸":[10,0,"향풀"],"芽":[10,0,"싹"],"英":[11,0,"꽃부리"],"茶":[12,0,"차풀"],"草":[12,0,"풀"],"荷":[13,0,"연꽃"],"莉":[13,0,"말리"],"莊":[13,0,"엄할"],"菜":[14,0,"나물"],"華":[14,0,"꽃"],"萬":[13,0,"일만"],"葛":[15,0,"칡"],"董":[15,0,"바로잡을"],"葬":[15,0,"장사 지낼"],"蒼":[16,0,"푸를"],"蓮":[17,0,"연밥"],"蔡":[17,0,"거북"],"蔬":[17,0,"나물"],"蕙":[18,0,"혜초"],"薛":[19,0,"맑은대쑥"],"薦":[19,0,"천거할"],"薰":[20,0,"향불"],"藍":[20,0,"쪽"],"藏":[20,0,"감출"],"藝":[21,0,"재주"],"蘇":[22,0,"차조기"],"虎":[8,0,"범"],"號":[13,0,"울부짖을"],"蛇":[11,4,"뱀"],"蜂":[13,4,"벌"],"螢":[16,4,"개똥벌레"],"蟲":[18,4,"벌레"],"街":[12,1,"거리"],"衛":[15,1,"衞와 同字"],"衝":[15,1,"충돌할"],"衡":[16,1,"저울대"],"衣":[6,0,"옷"],"表":[9,0,"겉"],"裁":[12,0,"마름질할"],"裏":[13,0,"속"],"裕":[13,0,"넉넉할"],"補":[13,0,"기울"],"裝":[13,0,"차려 입을"],"裳":[14,0,"치마"],"裴":[14,0,"치렁치렁할"],"裵":[14,0,"성"],"製":[14,0,"만들"],"複":[15,0,"겹옷"],"西":[6,3,"서녘"],"覆":[18,3,"뒤집힐"],"規":[11,1,"그림쇠"],"視":[12,0,"볼"],"覽":[21,1,"볼"],"解":[13,0,"쪼갤"],"訂":[9,3,"바로잡을"],"訓":[10,3,"가르칠"],"記":[10,3,"기록할"],"設":[11,3,"베풀"],"許":[11,3,"허락할"],"訴":[12,3,"하소연할"],"詐":[12,3,"속일"],"詞":[12,3,"말씀"],"詠":[12,3,"읊을"],"試":[13,3,"시험할"],"詩":[13,3,"글"],"話":[13,3,"말할"],"該":[13,3,"갖출"],"詳":[13,3,"자세할"],"誌":[14,3,"기록할"],"認":[14,3,"알"],"誓":[14,3,"맹세할"],"誘":[14,3,"꾀일"],"誠":[13,3,"미쁠"],"誤":[14,3,"그릇할"],"說":[14,3,"말씀"],"誰":[15,3,"누구"],"調":[15,3,"고를"],"談":[15,3,"말씀"],"請":[15,3,"청할"],"諸":[16,3,"모든"],"謂":[16,3,"고할"],"謙":[17,3,"사양할"],"謝":[17,3,"사례할"],"謹":[18,3,"삼갈"],"譜":[19,3,"계보"],"警":[19,3,"경계할"],"議":[20,3,"말할"],"護":[21,3,"보호할"],"譽":[20,3,"칭찬할"],"讓":[24,3,"사양할"],"讚":[26,3,"기릴"],"豆":[7,0,"콩"],"豈":[10,0,"승전악"],"象":[12,4,"코끼리"],"豪":[14,4,"호걸"],"豫":[15,4,"기쁠"],"貞":[9,3,"곧을"],"財":[10,3,"재물"],"貧":[11,3,"가난할"],"貨":[11,3,"재화"],"貸":[12,3,"빌릴"],"賀":[12,3,"축하할"],"賃":[13,3,"품팔이"],"賓":[14,3,"손"],"賜":[15,3,"줄"],"賞":[15,3,"상줄"],"賢":[15,3,"어질"],"賤":[15,3,"천할"],"贊":[19,3,"도울"],"赫":[14,1,"이글이글할"],"走":[7,1,"달릴"],"起":[10,1,"일어날"],"超":[12,1,"뛰어넘을"],"越":[12,1,"넘을"],"趙":[14,1,"조나라"],"路":[13,2,"길"],"跳":[13,2,"뛸"],"踐":[15,2,"밟을"],"車":[7,1,"수레"],"軟":[11,1,"부드러울"],"載":[13,1,"실을"],"輕":[14,1,"가벼울"],"輝":[15,1,"빛날"],"輸":[16,1,"떨어뜨릴"],"輿":[17,1,"수레바탕"],"辭":[19,3,"말"],"辰":[7,2,"다섯째지지"],"迎":[11,2,"맞을"],"近":[11,2,"가까울"],"迷":[13,2,"미혹할"],"逃":[13,2,"달아날"],"途":[14,2,"길"],"逝":[14,2,"갈"],"造":[14,2,"지을"],"逢":[14,2,"만날"],"進":[15,2,"나아갈"],"逸":[15,2,"달아날"],"遂":[16,2,"사무칠"],"遇":[16,2,"만날"],"遊":[16,2,"놀"],"運":[16,2,"움직일"],"道":[16,2,"길"],"違":[16,2,"어길"],"遠":[17,2,"멀"],"遲":[19,2,"늦을"],"遵":[19,2,"좇을"],"遷":[19,2,"옮길"],"選":[19,2,"가릴"],"遺":[19,2,"잃어버릴"],"還":[20,2,"돌아올"],"那":[11,2,"어찌"],"邪":[11,2,"간사할"],"郭":[15,2,"성곽"],"郵":[15,2,"역말"],"都":[16,2,"도읍"],"鄕":[17,2,"시골"],"鄭":[19,2,"나라이름"],"鄰":[19,2,"이웃"],"酉":[7,3,"별"],"酒":[10,3,"술"],"醫":[18,3,"의원"],"采":[8,1,"캘"],"里":[7,2,"마을"],"金":[8,3,"쇠"],"鉉":[13,3,"솥귀"],"鉛":[13,3,"납"],"銀":[14,3,"은"],"銅":[14,3,"구리"],"銘":[14,3,"새길"],"銳":[15,3,"날카로울"],"鍵":[16,3,"열쇠"],"鍾":[17,3,"술병"],"鎬":[18,3,"호경"],"鎭":[18,3,"누를"],"鏡":[19,3,"거울"],"鐘":[20,3,"쇠북"],"鐵":[21,3,"쇠"],"鑄":[22,3,"부어 만들"],"長":[8,0,"길"],"門":[8,0,"문"],"閏":[12,0,"윤달"],"閑":[12,0,"한가할"],"閔":[12,0,"위문할"],"限":[14,2,"한정할"],"院":[15,2,"원집"],"陣":[15,2,"줄"],"除":[15,2,"섬돌"],"陳":[16,2,"늘어놓을"],"陶":[16,2,"질 그도"],"陸":[16,2,"뭍"],"陽":[17,2,"볕"],"隊":[17,2,"군대"],"際":[19,2,"사이"],"障":[19,2,"막을"],"隨":[21,2,"따를"],"隱":[22,2,"숨을"],"雁":[12,1,"鴈과 同字"],"雅":[12,1,"아담할"],"雋":[13,1,"새살찔"],"雖":[17,1,"비록"],"離":[18,1,"떼 놓을"],"雨":[8,4,"비"],"雪":[11,4,"눈"],"雲":[12,4,"구름"],"需":[14,4,"음식"],"震":[15,4,"벼락"],"霖":[16,4,"장마"],"霜":[17,4,"서리"],"霞":[17,4,"노을"],"露":[21,4,"이슬"],"靈":[24,4,"신령"],"靑":[8,0,"푸를"],"青":[8,0,"푸를"],"靜":[16,0,"고요할"],"革":[9,3,"가죽"],"鞠":[17,3,"기를"],"韓":[17,3,"나라 이름"],"韶":[14,3,"아름다울"],"韻":[19,3,"울림"],"響":[20,3,"소리 울릴"],"頂":[11,1,"이마"],"頃":[11,1,"넓이 단위"],"順":[12,1,"좇을"],"須":[12,1,"수염"],"頭":[16,1,"머리"],"頻":[16,1,"자주"],"題":[18,1,"이마"],"顔":[18,1,"顏과 同字"],"願":[19,1,"하고자할"],"顯":[23,1,"나타날"],"飢":[10,4,"주릴"],"養":[15,4,"기를"],"餓":[15,4,"주릴"],"餘":[15,4,"남을"],"首":[9,1,"머리"],"香":[9,0,"향내"],"馬":[10,1,"말"],"駿":[17,1,"준마"],"騎":[18,1,"말탈"],"騷":[19,1,"근심스러울"],"驚":[23,1,"놀랄"],"高":[10,1,"높을"],"魏":[18,1,"위나라"],"魚":[11,4,"물고기"],"魯":[15,4,"노둔할"],"鮮":[17,4,"고울"],"鳥":[11,1,"새"],"鳳":[14,1,"봉새"],"鳴":[14,1,"울"],"鹽":[24,4,"소금"],"麗":[19,2,"고울"],"麟":[23,2,"기린"],"黃":[12,2,"누를"],"黎":[15,0,"검을"],"齊":[14,2,"가지런할"],"齋":[17,2,"재계할"],"齒":[15,3,"이"],"龍":[16,2,"용"]};
+
+  /* 글자별 한자 선택기 데이터 — readings: 음 → 이름 위치 우선순위 한자, surnames: 성씨 음 → 성씨 한자, hunAlt: 글자+음별 다른 훈 */
+  var HANJA_PICKER = {"readings":{"서":"瑞書徐舒抒敍序西署庶恕暑緖誓逝豫","준":"俊準峻浚晙竣濬駿雋純遵","지":"智知志祉芝支旨址紙池持枝之止至誌只地指遲","우":"宇佑祐瑀雨羽友又右優遇郵于牛憂尤愚偶禹","윤":"潤允昀玧胤尹閏","하":"夏河荷賀霞何下","민":"敏旻珉玟民閔憫岷","아":"雅娥芽峨亞兒我牙餓","은":"恩銀殷垠慇隱","현":"賢玄炫鉉泫玹絢弦顯現絃縣懸","도":"道度都島桃陶導渡途稻刀到徒圖倒挑跳逃盜塗","원":"元源媛園願遠垣洹圓原怨援院員","예":"藝睿叡芮銳譽豫芸兒","유":"柔唯維裕儒悠惟有侑宥瑜愉庾俞兪幼由油酉猶遊遺幽乳誘愈需","시":"詩時施示是始視試市矢侍","연":"妍娟緣演然延涓硯燕燃煙硏沿鉛宴軟","수":"秀洙修壽守受樹水殊遂隨手授首收誰須雖愁囚需輸獸睡垂搜數帥宿","이":"怡伊異二以已耳而移夷","호":"浩昊皓豪虎鎬湖好號戶乎呼互胡毫護","주":"珠周宙柱朱洲鑄主株調注住走酒晝舟州奏","진":"珍眞辰振進晉津璡縉鎭陣陳秦盡震","린":"麟璘潾鄰","안":"安岸晏案顔眼雁","채":"彩采埰綵蔡菜採祭債","후":"侯厚後候","선":"善宣仙鮮先線選船洗旋禪","소":"素小昭笑韶紹所蘇少消召騷燒訴掃疏蔬","건":"建健乾鍵件","훈":"勳訓薰煇","나":"娜那","다":"多茶","빈":"彬斌賓濱貧頻","승":"勝承昇乘僧","재":"才在材財宰栽梓載齋再哉災裁","혁":"赫爀革","영":"永榮映瑛詠泳迎盈穎影英營","오":"五吾午悟娛誤烏汚嗚傲吳","태":"泰太怠殆態","가":"佳嘉歌伽家可街加價假架暇","로":"露魯路老勞爐盧","운":"雲運芸韻耘云員","성":"成誠聖晟星盛聲城性姓省","정":"貞情靜正廷婷晶姃楨禎頂停井政定精淨庭亭訂程征整丁鄭","동":"東動冬棟董桐同洞童銅凍","리":"莉璃梨理利里離吏裏履李","한":"韓漢瀚翰閑寒恨限旱汗","슬":"瑟璱","갈":"葛","강":"姜","개":"凱豈","거":"車","결":"潔","겸":"謙","경":"慶敬景京經耕庚警鏡頃輕驚競竟境傾硬徑卿","고":"高孤","공":"孔空","곽":"郭","교":"校","구":"具","국":"鞠","궁":"宮弓窮","권":"權","규":"圭奎珪叫規糾","근":"根勤槿近斤僅謹","금":"金琴","기":"基期紀起記氣機奇琪祺己其技幾旣忌旗欺騎寄棄祈企畿飢器豈","길":"吉","김":"金","남":"南","단":"丹端壇但單短旦段檀斷團","담":"炎淡潭談擔","대":"大代岱帶待對臺貸隊","댁":"宅","독":"獨","두":"斗杜豆頭","라":"羅","란":"丹","람":"藍覽攬嵐濫","량":"良梁","려":"麗勵黎旅慮呂","련":"蓮","렴":"廉","령":"靈","룡":"龍","류":"柳劉","륙":"陸","률":"率","림":"臨琳霖林","마":"馬","만":"萬滿晚慢漫","맹":"孟","명":"明命名鳴銘冥","모":"牟","문":"文聞門問汶玧","미":"美媚米未味尾迷微眉","박":"朴","반":"潘","방":"方","배":"裵裴","백":"百伯柏白","변":"卞","별":"別","보":"寶保普補甫步報譜","복":"福復伏服腹複卜覆","봉":"鳳峰逢奉峯蜂封","부":"夫復","사":"思史師仕四舍沙社謝士斯巳寺使射死私絲事司詞蛇捨邪賜斜詐似査寫辭祀","삭":"數","산":"山産散算","상":"相常祥翔尙上賞商霜想傷喪嘗裳詳象像床桑狀償樣","생":"省","석":"石","설":"雪說設舌薛","세":"世洗細勢說稅歲","손":"孫","솔":"率帥","송":"宋","숙":"淑肅叔孰熟宿","순":"純順淳巡旬殉循脣瞬","신":"申辰","심":"深沈尋心甚審","양":"陽揚養楊洋羊讓壤樣","어":"魚","엄":"嚴","여":"如餘汝與余予輿","열":"說","염":"炎琰染鹽","옥":"玉","온":"溫","왕":"王","용":"勇容庸用","월":"月越","위":"偉位威衛魏危爲胃謂圍違委慰僞緯","의":"義宜儀毅議衣依矣醫意疑","인":"仁寅因引忍姻印人鄰認","일":"逸一日","임":"任壬賃","장":"長章場莊將獎壯丈帳裝奬墻葬粧掌藏臟障狀腸張","전":"全雋","제":"帝齊弟題提濟制諸第祭除製堤際","조":"助祖調組造朝鳥趙昭兆早弔燥操照條潮租曹曺","종":"宗從終鍾鐘種縱","차":"車次且借茶此差","찬":"贊燦璨讚","창":"昌蒼唱創彰暢窓倉","척":"拓","천":"天川泉千踐淺賤遷薦","철":"哲鐵徹","청":"晴靑青清聽淸請廳","초":"初草楚招肖超抄礎秒","최":"崔","추":"秋","춘":"春椿","충":"忠充蟲衝","치":"治致齒値置恥","침":"沈","탁":"卓拓度","택":"澤擇宅","통":"洞","편":"片","표":"表","함":"咸","해":"海解亥楷害奚該","향":"香鄕向享響","허":"許","형":"亨炯衡型形兄刑螢","혜":"慧惠蕙兮","홍":"洪","화":"和花華火化畫貨話禾禍","환":"桓歡煥環還洹患丸換","황":"黃皇","회":"回會懷悔","효":"孝效曉","휘":"輝徽煇揮","희":"熙熹喜希禧嬉稀戲"},"surnames":{"서":"徐","지":"池","우":"禹","윤":"尹","하":"河","민":"閔","은":"殷","현":"玄","도":"都","원":"元","예":"芮","유":"柳兪俞劉","연":"延","이":"李","주":"朱周","진":"陳秦","안":"安","채":"蔡","선":"宣","소":"蘇","나":"羅","오":"吳","성":"成","정":"鄭丁","한":"韓","강":"姜","경":"慶","고":"高","공":"孔","곽":"郭","구":"具","국":"鞠","권":"權","금":"琴","기":"奇","길":"吉","김":"金","남":"南","노":"盧","마":"馬","맹":"孟","명":"明","모":"牟","문":"文","박":"朴","반":"潘","방":"方","배":"裵裴","백":"白","변":"卞","봉":"奉","부":"夫","사":"史","석":"石","설":"薛","손":"孫","송":"宋","신":"申","양":"梁","어":"魚","엄":"嚴","여":"呂","염":"廉","옥":"玉","왕":"王","용":"龍","위":"魏","육":"陸","인":"印","임":"林任","장":"張","전":"全","제":"諸","조":"趙曺曹","차":"車","천":"千","최":"崔","추":"秋","침":"沈","탁":"卓","편":"片","표":"表","함":"咸","허":"許","홍":"洪","황":"黃"},"hunAlt":{"度탁":"꾀할","復부":"다시","拓탁":"물리칠","數삭":"자주","沈침":"장마물","洗세":"씻을","洞통":"구렁","狀장":"모양 형상","率솔":"거느릴","省생":"덜","茶차":"차","說세":"달랠","說열":"기꺼울","豈기":"어찌","辰신":"날"}};
+  var HANJA_R = HANJA_PICKER.readings;
+  var HANJA_SUR = HANJA_PICKER.surnames;
+  var HANJA_HUN_ALT = HANJA_PICKER.hunAlt;
+
+  /* 81수리 — [격명, 길흉, 한 줄 풀이] */
+  var SURI81 = [null,
+    ['기본격', '길', '만물이 시작되는 수 — 새 출발과 명예, 우두머리 기운'],
+    ['분리격', '흉', '기운이 갈라져 흩어지기 쉬운 수'],
+    ['성형격', '길', '지혜와 재능이 일찍 드러나 이름을 얻는 수'],
+    ['부정격', '흉', '뜻밖의 장애와 곤란이 따르기 쉬운 수'],
+    ['정성격', '길', '음양이 고르게 어울려 덕과 재능을 갖추는 수'],
+    ['계성격', '길', '조상의 덕을 잇고 집안이 안정되는 수'],
+    ['독립격', '길', '굳센 의지로 홀로 서는 수'],
+    ['개물격', '길', '꾸준한 노력과 인내로 일을 이뤄 내는 수'],
+    ['궁박격', '흉', '재능은 있어도 때를 만나기 어려운 수'],
+    ['공허격', '흉', '속이 비고 기운이 허한 수'],
+    ['신성격', '길', '차근차근 쌓아 집안을 일으키는 수'],
+    ['박약격', '흉', '의지가 약해 중도에 흔들리기 쉬운 수'],
+    ['지모격', '길', '지략과 재치가 뛰어나 명예와 출세가 따르는 수'],
+    ['파조격', '흉', '이별과 곤란이 따르기 쉬운 수'],
+    ['통솔격', '길', '덕망과 통솔력으로 사람을 모으고 만복을 누리는 수'],
+    ['덕망격', '길', '귀인의 도움과 재물운을 함께 보는 수'],
+    ['건창격', '길', '강건한 의지로 뜻을 펼치고 모든 일이 통달하는 수'],
+    ['발전격', '길', '계획과 실행력을 갖춰 진취적으로 뻗어 나가는 수'],
+    ['고난격', '흉', '장애와 고난이 겹쳐 노고가 많은 수'],
+    ['허망격', '흉', '기대가 어긋나 허무함이 따르기 쉬운 수'],
+    ['두령격', '길', '우두머리의 수 — 지도자의 기상, 주위가 우러러 보는 수'],
+    ['중절격', '흉', '뜻을 펴기 전에 꺾이기 쉬운 수'],
+    ['공명격', '길', '명성과 성공 — 명예와 행복을 얻는 수'],
+    ['입신격', '길', '재능으로 자수성가 — 재물이 문 앞에 쌓이는 수'],
+    ['안전격', '길', '성실하고 안정된 삶 — 편안하고 건강한 수'],
+    ['변괴격', '흉', '뜻밖의 변화와 다툼이 생기기 쉬운 수'],
+    ['중단격', '흉', '반쯤에서 멈추기 쉬운 수'],
+    ['파란격', '흉', '풍파가 많아 고생을 겪기 쉬운 수'],
+    ['성공격', '길흉 갈림', '큰 성공으로 보는 유파와 파란으로 보는 유파가 갈리는 수'],
+    ['부몽격', '길흉 갈림', '기복이 커서 유파에 따라 해석이 갈리는 수'],
+    ['융창격', '길', '가정이 화목하고 혼자 성공해 가문을 빛내는 수'],
+    ['요행격', '길', '뜻밖의 기회와 행운을 상징하는 수'],
+    ['승천격', '길', '욱일승천 — 아침 해가 힘차게 떠오르며 이름을 높이 떨치는 수'],
+    ['파멸격', '흉', '어려움이 겹쳐 기울기 쉬운 수'],
+    ['평범격', '길', '온화하고 평탄한 삶을 상징하는 수'],
+    ['의지격', '흉', '의지는 굳건하나 파란이 많기 쉬운 수'],
+    ['인덕격', '길', '인덕과 권위로 성공하는 수'],
+    ['문예격', '길흉 갈림', '학문·예술의 재능이 있으나 유파에 따라 길흉이 갈리는 수'],
+    ['안락격', '길', '부귀와 안락 — 편안함과 많은 복을 지닌 수'],
+    ['무상격', '흉', '덕은 있으나 한때 흔들리기 쉬운 수'],
+    ['대공격', '길', '큰 공을 세우고 덕망을 얻으며 지혜와 기품이 큰 수'],
+    ['고행격', '흉', '여러 일이 어긋나 노고가 많은 수'],
+    ['산재격', '흉', '재물이 흩어지기 쉬운 수'],
+    ['마장격', '흉', '장애와 시련이 따르기 쉬운 수'],
+    ['대지격', '길', '큰 지혜로 순조롭게 이루는 수'],
+    ['부지격', '흉', '기반이 약해 어려움이 겹치기 쉬운 수'],
+    ['출세격', '길', '출세와 형통 — 귀인의 도움으로 큰일을 이루는 수'],
+    ['유덕격', '길', '덕과 지혜로 존경받으며 이름과 재물을 함께 얻는 수'],
+    ['변동격', '길흉 갈림', '변화가 많아 유파에 따라 길흉이 갈리는 수'],
+    ['불행격', '흉', '기운이 기울어 어려움이 따르기 쉬운 수'],
+    ['만성격', '길흉 갈림', '겉은 좋으나 속이 갈라져 해석이 갈리는 수'],
+    ['약진격', '길', '앞을 내다보는 눈으로 힘차게 뛰어오르는 수'],
+    ['내허격', '흉', '겉은 화려하나 속이 비기 쉬운 수'],
+    ['무공격', '흉', '노고에 비해 성과가 적기 쉬운 수'],
+    ['미달격', '흉', '뜻은 크나 이루기 어려운 수'],
+    ['한탄격', '흉', '장애가 많아 한숨이 따르기 쉬운 수'],
+    ['봉시격', '길', '눈 속의 소나무처럼 꿋꿋이 버텨 때를 만나는 수'],
+    ['상흉격', '길흉 갈림', '기복이 커서 유파에 따라 해석이 갈리는 수'],
+    ['치박격', '흉', '역경이 많아 의지가 꺾이기 쉬운 수'],
+    ['암흑격', '흉', '앞이 어두워 방향을 잡기 어려운 수'],
+    ['영화격', '길', '재능과 운이 따라 이름과 재물을 함께 얻는 수'],
+    ['고독격', '흉', '외롭고 도움을 받기 어려운 수'],
+    ['길상격', '길', '만사가 순조롭게 뜻을 이루는 수'],
+    ['침체격', '흉', '기운이 막혀 침체되기 쉬운 수'],
+    ['완미격', '길', '원만하고 오래 누리는 수'],
+    ['망신격', '흉', '체면과 신의를 잃기 쉬운 수'],
+    ['성장격', '길', '하는 일이 순조롭게 커지는 수'],
+    ['달성격', '길', '계획한 일을 이뤄 내는 수'],
+    ['분산격', '흉', '재물과 사람이 흩어지기 쉬운 수'],
+    ['공허격', '흉', '기운이 허하여 어려움이 따르기 쉬운 수'],
+    ['복무격', '길흉 갈림', '겉은 길하나 속이 약해 해석이 갈리는 수'],
+    ['후곤격', '흉', '앞은 좋으나 뒤가 어려운 수'],
+    ['평길격', '길흉 갈림', '평길로 보는 유파와 흉으로 보는 유파가 갈리는 수'],
+    ['우매격', '흉', '재주가 모자라 어려움이 따르기 쉬운 수'],
+    ['중길격', '길흉 갈림', '수하는 수로 유파에 따라 해석이 갈리는 수'],
+    ['이산격', '흉', '분산과 이별이 따르기 쉬운 수'],
+    ['반길격', '길흉 갈림', '앞은 길하고 뒤는 어려워 해석이 갈리는 수'],
+    ['제길격', '길흉 갈림', '반길반흉으로 유파에 따라 해석이 갈리는 수'],
+    ['실의격', '흉', '뜻을 잃어 의욕이 떨어지기 쉬운 수'],
+    ['종말격', '흉', '기운이 다해 물러남을 뜻하는 수'],
+    ['환희격', '길', '다시 1로 돌아가는 환원 — 가장 좋은 길수']
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function arrStr(arr) { return arr.map(function (i) { return EL_NAME[i]; }).join(', '); }
+  function elRel(a, b) {
+    if (a === b) return { name: '비화(같은 기운)', good: true };
+    if ((a + 1) % 5 === b) return { name: '상생', good: true };
+    if ((b + 1) % 5 === a) return { name: '역생', good: true };
+    if ((a + 2) % 5 === b) return { name: '상극', good: false };
+    return { name: '역극', good: false };
+  }
+  function nmShowErr(msg) {
+    var errEl = $('nmErrMsg');
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+  function isHanjaChar(c) {
+    var cp = c.codePointAt ? c.codePointAt(0) : c.charCodeAt(0);
+    return (cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x4E00 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x20000 && cp <= 0x323AF);
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
+  }
+  function suriOf(n) { var v = n; while (v > 81) v -= 80; return SURI81[v]; }
+
+  /* ── 글자별 한자 가로 스크롤 선택기 ── */
+  var SYL_RE = /^[가-힣]$/;
+  var pickRows = [];
+  var pickSel = [];
+
+  function hjHun(c, syl) {
+    var alt = HANJA_HUN_ALT[c + syl];
+    if (alt) return alt;
+    var info = HANJA_DB[c];
+    return info && info[2] ? info[2] : '';
+  }
+  function pickerRowsFor(raw) {
+    var rows = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw.charAt(i);
+      if (!SYL_RE.test(ch)) { rows.push({ syl: ch, valid: false, chars: [], sur: {} }); continue; }
+      var surStr = i === 0 ? (HANJA_SUR[ch] || '') : '';
+      var rStr = HANJA_R[ch] || '';
+      var chars = [], sur = {};
+      for (var a = 0; a < surStr.length; a++) {
+        var sc = surStr.charAt(a);
+        if (chars.indexOf(sc) < 0) { chars.push(sc); sur[sc] = true; }
+      }
+      for (var b = 0; b < rStr.length; b++) {
+        var rc = rStr.charAt(b);
+        if (chars.indexOf(rc) < 0) chars.push(rc);
+      }
+      rows.push({ syl: ch, valid: true, chars: chars, sur: sur });
+    }
+    return rows;
+  }
+  function pickerRender() {
+    var box = $('nmHanjaPicker');
+    if (!box) return;
+    var nameEl = $('nmUserName');
+    var raw = nameEl ? nameEl.value.trim().replace(/\s+/g, '') : '';
+    var rows = pickerRowsFor(raw);
+    var prev = pickSel.slice();
+    var sel = [];
+    for (var i = 0; i < rows.length; i++) {
+      var p = prev[i] || '';
+      sel.push(rows[i].valid && p && rows[i].chars.indexOf(p) >= 0 ? p : '');
+    }
+    pickRows = rows; pickSel = sel;
+    if (!rows.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    var html = '';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var role = r === 0 ? '성씨' : '이름';
+      var cur = sel[r] || '';
+      var head = '<div class="hj-pick-head"><span class="hj-pick-syl">' + escHtml(row.syl) + '</span><span class="hj-pick-meta"><span class="hj-pick-role">' + role + '</span><span class="hj-pick-cur" data-cur="' + r + '">' + (cur ? escHtml(cur) : '') + '</span></span></div>';
+      if (!row.valid) {
+        html += '<div class="hj-pick-row">' + head + '<div class="hj-pick-empty">완성된 한글만 선택할 수 있어요.</div></div>';
+        continue;
+      }
+      if (!row.chars.length) {
+        html += '<div class="hj-pick-row">' + head + '<div class="hj-pick-empty">추천 한자 없음 — 아래 칸에 직접 입력</div></div>';
+        continue;
+      }
+      var chips = '<button type="button" class="hj-chip hj-chip-none' + (cur ? '' : ' active') + '" data-idx="' + r + '" data-hj="" aria-pressed="' + (cur ? 'false' : 'true') + '">선택 안 함</button>';
+      for (var c = 0; c < row.chars.length; c++) {
+        var h = row.chars[c];
+        var hun = row.sur[h] ? '성씨' : hjHun(h, row.syl);
+        var sub = (hun ? hun + ' ' : '') + row.syl;
+        chips += '<button type="button" class="hj-chip' + (cur === h ? ' active' : '') + '" data-idx="' + r + '" data-hj="' + h + '" aria-pressed="' + (cur === h ? 'true' : 'false') + '"><span class="hj-chip-ch">' + h + '</span><span class="hj-chip-hun">' + escHtml(sub) + '</span></button>';
+      }
+      html += '<div class="hj-pick-row">' + head + '<div class="hj-pick-scroll">' + chips + '</div></div>';
+    }
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+  }
+  function pickerRowVisual(idx) {
+    var box = $('nmHanjaPicker');
+    if (!box) return;
+    var cur = pickSel[idx] || '';
+    var hits = box.querySelectorAll ? box.querySelectorAll('.hj-chip[data-idx="' + idx + '"]') : [];
+    for (var i = 0; i < hits.length; i++) {
+      var el = hits[i];
+      var on = (el.getAttribute('data-hj') || '') === cur;
+      if (on) el.classList.add('active'); else el.classList.remove('active');
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var curEl = box.querySelector ? box.querySelector('.hj-pick-cur[data-cur="' + idx + '"]') : null;
+    if (curEl) curEl.textContent = cur;
+  }
+  function pickerSyncInput() {
+    var el = $('nmHanja');
+    if (!el) return;
+    var out = '';
+    for (var i = 0; i < pickSel.length; i++) out += pickSel[i] || '';
+    el.value = out;
+  }
+  function pickerSyncFromInput() {
+    var hjEl = $('nmHanja');
+    if (!hjEl) return;
+    var raw = (hjEl.value || '').replace(/[\s,·\/]+/g, '');
+    var arr = Array.from ? Array.from(raw) : raw.split('');
+    var hs = [];
+    for (var i = 0; i < arr.length; i++) if (isHanjaChar(arr[i])) hs.push(arr[i]);
+    var next = [];
+    for (var k = 0; k < pickRows.length; k++) next.push('');
+    if (hs.length === pickRows.length) {
+      for (var j = 0; j < pickRows.length; j++) {
+        if (pickRows[j].valid && pickRows[j].chars.indexOf(hs[j]) >= 0) next[j] = hs[j];
+      }
+    } else {
+      var ri = 0;
+      for (var a = 0; a < hs.length; a++) {
+        for (var r = ri; r < pickRows.length; r++) {
+          if (pickRows[r].valid && pickRows[r].chars.indexOf(hs[a]) >= 0) { next[r] = hs[a]; ri = r + 1; break; }
+        }
+      }
+    }
+    for (var q = 0; q < pickRows.length; q++) {
+      if (next[q] !== pickSel[q]) { pickSel[q] = next[q]; pickerRowVisual(q); }
+    }
+  }
+  (function initHanjaPicker() {
+    var nameEl = $('nmUserName');
+    var hjEl = $('nmHanja');
+    var box = $('nmHanjaPicker');
+    if (!nameEl || !box) return;
+    function onNameInput() { pickerRender(); pickerSyncFromInput(); }
+    nameEl.addEventListener('input', onNameInput);
+    nameEl.addEventListener('compositionend', onNameInput);
+    if (hjEl) hjEl.addEventListener('input', pickerSyncFromInput);
+    box.addEventListener('click', function (ev) {
+      var t = ev && ev.target;
+      while (t && t !== box && !(t.classList && t.classList.contains('hj-chip'))) t = t.parentNode;
+      if (!t || t === box) return;
+      var idx = parseInt(t.getAttribute('data-idx'), 10);
+      var h = t.getAttribute('data-hj') || '';
+      if (isNaN(idx) || idx < 0 || idx >= pickRows.length) return;
+      var row = pickRows[idx];
+      if (!row || !row.valid) return;
+      if (h && row.chars.indexOf(h) < 0) return;
+      pickSel[idx] = h;
+      pickerRowVisual(idx);
+      pickerSyncInput();
+    });
+    pickerRender();
+    pickerSyncFromInput();
+  })();
+
+  $('nmCalcBtn').addEventListener('click', function () {
+    var errEl = $('nmErrMsg');
+    errEl.style.display = 'none'; errEl.textContent = '';
+    var rawName = $('nmUserName').value.trim().replace(/\s+/g, '');
+    if (rawName.length < 1 || rawName.length > 5) { nmShowErr('한글 이름을 1~5글자로 입력해 주세요. (성씨만 입력해도 돼요)'); return; }
+    var chars = [];
+    for (var ci = 0; ci < rawName.length; ci++) {
+      var c = rawName.charAt(ci);
+      var code = c.charCodeAt(0) - 0xAC00;
+      if (code < 0 || code > 11171) { nmShowErr('이름은 완성된 한글로 입력해 주세요. (예: 김서윤)'); return; }
+      var cho = CHO[Math.floor(code / (21 * 28))];
+      if (CHO_EL[cho] === undefined) { nmShowErr('이름은 완성된 한글로 입력해 주세요. (예: 김서윤)'); return; }
+      chars.push({ ch: c, cho: cho, el: CHO_EL[cho] });
+    }
+    var bd = $('nmBirthDate').value;
+    if (!bd) { nmShowErr('생년월일을 선택해 주세요.'); return; }
+    var parts = bd.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) { nmShowErr('생년월일을 확인해 주세요.'); return; }
+    var yy = parts[0], mm = parts[1], dd = parts[2];
+    var calType = $('nmCalType').value;
+    if (calType !== 'solar') {
+      var res = lunarToSolar(yy, mm, dd, calType === 'lunar_leap');
+      if (!res) { nmShowErr(calType === 'lunar_leap' ? '해당 연도/월에는 윤달이 없거나 일수가 맞지 않아요.' : '음력 날짜를 확인해 주세요.'); return; }
+      yy = res[0]; mm = res[1]; dd = res[2];
+    }
+    var hrRaw = parseInt($('nmBirthTime').value, 10);
+    var hr = isNaN(hrRaw) ? -1 : hrRaw;
+    var saju = calcSaju(yy, mm, dd, hr);
+    var counts = [0, 0, 0, 0, 0];
+    [saju.yStem, saju.mStem, saju.dStem, saju.hStem].forEach(function (st) { if (st !== null) counts[STEM_EL[st]]++; });
+    [saju.yBranch, saju.mBranch, saju.dBranch, saju.hBranch].forEach(function (br) { if (br !== null) counts[BRANCH_EL[br]]++; });
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    var maxVal = Math.max.apply(null, counts), minVal = Math.min.apply(null, counts);
+    var strongIdx = counts.map(function (v, i) { return v === maxVal ? i : -1; }).filter(function (i) { return i >= 0; });
+    var lackingIdx = counts.map(function (v, i) { return v === minVal ? i : -1; }).filter(function (i) { return i >= 0; });
+    var nameLabel = chars.length === 1 ? '성씨 \'' + rawName + '\'' : '\'' + rawName + '\' 님';
+    var hourNote = hr < 0 ? ' (시간 모름은 시주를 뺀 6글자 기준)' : '';
+
+    /* 0. 한자 입력(선택) 확인 */
+    var hjInputEl = $('nmHanja');
+    var hjRaw = hjInputEl ? hjInputEl.value.trim().replace(/[\s,·\/]+/g, '') : '';
+    var hjState = { status: 'none' };
+    if (hjRaw) {
+      var hjChars = Array.from(hjRaw);
+      var allHanja = hjChars.every(isHanjaChar);
+      if (!allHanja) {
+        hjState = { status: 'notice', html: '한자 칸에는 한자만 입력해 주세요. (예: 金李恩)<br>한자를 모르셔도 한글 발음오행 풀이와 아래 추천 한자 조합은 그대로 보실 수 있어요.' };
+      } else if (hjChars.length !== chars.length) {
+        hjState = { status: 'notice', html: '한글 이름은 <strong>' + chars.length + '글자</strong>, 입력하신 한자는 <strong>' + hjChars.length + '글자</strong>로 글자 수가 달라요. 성씨부터 순서대로 입력해 주세요. (예: 김서윤 → 金瑞潤)' };
+      } else {
+        var infos = hjChars.map(function (h) { return HANJA_DB[h]; });
+        var missing = hjChars.filter(function (h, i) { return !infos[i]; });
+        if (missing.length) {
+          hjState = { status: 'notice', html: '입력하신 한자(<strong>' + escHtml(missing.join(' ')) + '</strong>)는 내장 사전에 없어 원획수·자원오행을 계산할 수 없어요.<br>사전에 있는 한자를 고르시면 4격까지 풀어 드려요.' };
+        } else {
+          hjState = { status: 'ok', chars: hjChars, infos: infos };
+        }
+      }
+    }
+
+    /* 1. 사주 부족 오행 */
+    $('nmBars').innerHTML = counts.map(function (cnt, i) {
+      var pct = total ? Math.round(cnt / total * 100) : 0;
+      return '<div class="el-row"><span>' + EL_NAME[i] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + EL_COLOR[i] + '"></div></div><span style="text-align:right;font-weight:600">' + cnt + '개</span></div>';
+    }).join('');
+    $('nmLackBadge').textContent = STEMS[saju.dStem] + BRANCHES[saju.dBranch] + '일주 · ' + lackingIdx.map(function (i) { return SHORT[i]; }).join('·') + ' 부족';
+    var sajuSum = nameLabel + '의 사주는 ' + counts.map(function (v, i) { return SHORT[i] + ' ' + v + '개'; }).join(' · ') + ' 구성이에요' + hourNote + '. 가장 강한 기운은 <strong>' + arrStr(strongIdx) + '</strong>이고, 부족한 기운은 <strong>' + arrStr(lackingIdx) + '</strong>입니다.';
+    sajuSum += ' 사주에서 부족한 기운은 ' + lackingIdx.map(function (i) { return SHORT[i] + ' = ' + LACK_MEAN[i]; }).join(', ') + '입니다.';
+    if (maxVal >= 3) sajuSum += ' ' + arrStr(strongIdx) + ' 기운은 이미 강해 이름에서 더 보태지 않는 게 좋아요.';
+    $('nmSajuSummary').innerHTML = sajuSum;
+
+    /* 2. 한글 발음오행 (+ 한자 입력 시 한자·원획·음양 표시) */
+    if (hjState.status === 'ok') {
+      for (var hi = 0; hi < chars.length; hi++) {
+        chars[hi].hj = hjState.chars[hi];
+        chars[hi].strokes = hjState.infos[hi][0];
+        chars[hi].hjEl = hjState.infos[hi][1];
+        chars[hi].yy = (hjState.infos[hi][0] % 2 === 1) ? '陽' : '陰';
+      }
+    }
+    $('nmChars').innerHTML = chars.map(function (c, idx) {
+      var hjHtml = '';
+      if (hjState.status === 'ok') {
+        hjHtml = '<div class="hj-ch">' + c.hj + '</div>';
+      }
+      var metaHtml = hjState.status === 'ok' ? '<div class="hj-meta">원획 ' + c.strokes + '획 · ' + c.yy + '</div>' : '';
+      return '<div class="char-box"><div class="ch">' + c.ch + '</div>' + hjHtml + '<div class="cho">초성 \'' + c.cho + '\' · ' + (idx === 0 ? '성씨' : '이름') + '</div><div class="el-pill ' + EL_CLASS[c.el] + '">' + EL_NAME[c.el] + '</div>' + metaHtml + '</div>';
+    }).join('');
+    var pairs = [];
+    var goodSteps = 0;
+    for (var pi = 0; pi < chars.length - 1; pi++) {
+      var pa = chars[pi], pb = chars[pi + 1];
+      var pr = elRel(pa.el, pb.el);
+      if (pr.good) goodSteps++;
+      pairs.push({ a: pa, b: pb, r: pr });
+    }
+    var totalPairs = pairs.length;
+    var flowBadge, flowSummary;
+    if (totalPairs === 0) {
+      flowBadge = '성씨 단독';
+      flowSummary = '성씨 <strong>' + chars[0].ch + '</strong>의 초성 \'' + chars[0].cho + '\'는 <strong>' + EL_NAME[chars[0].el] + '</strong> 기운이에요.<br><br>이름 자리가 아직 비어 있어 소리 사이의 흐름은 볼 수 없어요. 이름을 포함해 다시 풀어 보시면 발음오행 흐름을 확인할 수 있어요.';
+    } else {
+      flowBadge = goodSteps === totalPairs ? '발음 흐름 원활' : (goodSteps > 0 ? '보통 흐름' : '상극 조절 필요');
+      var flowLines = pairs.map(function (p) { return p.a.ch + '(' + SHORT[p.a.el] + ') → ' + p.b.ch + '(' + SHORT[p.b.el] + ') : <b>' + p.r.name + '</b>'; });
+      flowSummary = '이름 글자의 소리 기운은 ' + chars.map(function (c) { return '\'' + c.ch + '\' ' + EL_NAME[c.el]; }).join(' · ') + ' 순서예요.<br><br>' + flowLines.join('<br>') + '<br><br>' +
+        (goodSteps === totalPairs ? '발음오행이 막힘없이 흐르는 이름이에요. 부르기 편하고 듣는 사람에게 안정감을 주는 소리 구조예요.'
+          : (goodSteps > 0 ? '중간에 기운이 부딪히는 구간이 있어요. 한자 자원오행에서 이 부분을 받쳐 주는지 확인하면 좋아요.'
+            : '발음오행이 자극 방향으로 흐르고 있어요. 소리 흐름을 바꾸거나 한자로 보완하는 검토가 필요해요.'));
+    }
+    $('nmFlowBadge').textContent = flowBadge;
+    $('nmFlowSummary').innerHTML = flowSummary;
+
+    /* 3. 한자 요약 (입력 시에만) */
+    var hjBox = $('nmHanjaBox');
+    if (hjBox) {
+      if (hjState.status === 'ok') {
+        var totStrokes = 0;
+        var hjParts = [];
+        var hjElsInName = [];
+        for (var k = 0; k < chars.length; k++) {
+          var cc = chars[k];
+          totStrokes += cc.strokes;
+          hjParts.push('<strong>' + cc.hj + '</strong> ' + cc.strokes + '획·자원 ' + SHORT[cc.hjEl]);
+          if (k > 0) hjElsInName.push(cc.hjEl);
+        }
+        var yyStr = chars.map(function (c) { return c.yy; }).join('·');
+        var yangN = chars.filter(function (c) { return c.yy === '陽'; }).length;
+        var eumN = chars.length - yangN;
+        var yyNote = Math.abs(yangN - eumN) <= 1 ? '음양이 고르게 어울려요.' : (yangN > eumN ? '陽 기운이 조금 강한 배합이에요.' : '陰 기운이 조금 강한 배합이에요.');
+        var sj = suriOf(totStrokes);
+        var hits = lackingIdx.filter(function (i) { return hjElsInName.indexOf(i) >= 0; });
+        var hitNote = hits.length ? ' 이름 한자의 자원오행에 사주 부족 오행(' + hits.map(function (i) { return SHORT[i]; }).join('·') + ')이 들어 있어요.' : '';
+        hjBox.innerHTML =
+          '<div class="hj-line"><span class="hj-label">한자 풀이</span> ' + hjParts.join(' · ') + '</div>' +
+          '<div class="hj-line"><span class="hj-label">음양 배합</span> ' + yyStr + ' <span class="hj-sub">(홀수 陽·짝수 陰)</span> — ' + yyNote + '</div>' +
+          '<div class="hj-line"><span class="hj-label">정격(총획) ' + totStrokes + '수</span> ' + sj[0] + ' · <b>' + sj[1] + '</b> — ' + sj[2] + '.' + hitNote + '</div>' +
+          '<div class="hj-foot">원획수는 강희자전 부수 원획, 자원오행은 부수 기준 통설 분류예요. 유파에 따라 다를 수 있어요.</div>';
+        hjBox.classList.remove('hidden');
+      } else if (hjState.status === 'notice') {
+        hjBox.innerHTML = '<div class="hj-notice">' + hjState.html + '</div>';
+        hjBox.classList.remove('hidden');
+      } else {
+        hjBox.classList.add('hidden'); hjBox.innerHTML = '';
+      }
+    }
+
+    /* 4. 원·형·이·정 4격 정밀 풀이 */
+    renderSuriDetail(chars, hjState);
+
+    /* 5. 부족 오행 보완 한자 방향 · 추천 이름 조합 */
+    renderRec(chars, lackingIdx, maxVal >= 3 ? strongIdx : [], hjState);
+
+    var ra = $('nmResultArea');
+    ra.classList.remove('hidden');
+    if (ra.scrollIntoView) ra.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+
 </script>
 </body>
 </html>
